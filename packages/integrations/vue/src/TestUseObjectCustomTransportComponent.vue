@@ -2,15 +2,16 @@
 import { z } from 'zod/v4';
 import { experimental_useObject } from './use-object';
 
-const { object, error, submit, isLoading, stop, clear } = experimental_useObject({
-  api: '/api/use-object',
-  schema: z.object({ content: z.string() }),
-  headers: {
-    Authorization: 'Bearer TEST_TOKEN',
-    'X-Custom-Header': 'CustomValue',
-  },
-  credentials: 'include',
-});
+const { object, error, submit, isLoading, stop, clear } =
+  experimental_useObject({
+    api: '/api/use-object',
+    schema: z.object({ content: z.string() }),
+    headers: {
+      Authorization: 'Bearer TEST_TOKEN',
+      'X-Custom-Header': 'CustomValue',
+    },
+    credentials: 'include',
+  });
 </script>
 
 <template>

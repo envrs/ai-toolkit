@@ -30,13 +30,17 @@
     },
     {
       "modelPattern": "anthropic/claude-3-5-sonnet",
-      "providers": [{ "provider": "anthropic", "model": "claude-3-5-sonnet-20241022" }],
+      "providers": [
+        { "provider": "anthropic", "model": "claude-3-5-sonnet-20241022" }
+      ],
       "strategy": "ordered",
       "retryBudget": 2
     },
     {
       "modelPattern": "anthropic/claude-3-5-haiku",
-      "providers": [{ "provider": "anthropic", "model": "claude-3-5-haiku-20241022" }],
+      "providers": [
+        { "provider": "anthropic", "model": "claude-3-5-haiku-20241022" }
+      ],
       "strategy": "ordered",
       "retryBudget": 2
     },

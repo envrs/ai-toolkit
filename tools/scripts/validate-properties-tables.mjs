@@ -57,7 +57,9 @@ function extractContentProp(mdxText, startPos) {
       braceDepth++;
     } else if (ch === '}') {
       if (braceDepth === 0) {
-        const expr = mdxText.slice(markerIndex + contentMarker.length, i).trim();
+        const expr = mdxText
+          .slice(markerIndex + contentMarker.length, i)
+          .trim();
         return { expression: expr, endPos: i + 1 };
       }
       braceDepth--;
@@ -80,7 +82,10 @@ function findPropertiesTables(mdxText, filePath) {
     const nextOpenIndex = mdxText.indexOf('<PropertiesTable', openIndex + 1);
 
     let closeIndex;
-    if (selfCloseIndex !== -1 && (nextOpenIndex === -1 || selfCloseIndex < nextOpenIndex)) {
+    if (
+      selfCloseIndex !== -1 &&
+      (nextOpenIndex === -1 || selfCloseIndex < nextOpenIndex)
+    ) {
       closeIndex = selfCloseIndex + 2;
     } else {
       const endTagIndex = mdxText.indexOf('</PropertiesTable>', openIndex);
@@ -111,20 +116,31 @@ function findPropertiesTables(mdxText, filePath) {
 
 function validateParameter(param, path, tableLine, filePath) {
   if (typeof param !== 'object' || param === null) {
-    errors.push(`${filePath}:${tableLine} Parameter at ${path} is not an object`);
+    errors.push(
+      `${filePath}:${tableLine} Parameter at ${path} is not an object`,
+    );
     return;
   }
 
   if (typeof param.name !== 'string' || param.name.trim() === '') {
-    errors.push(`${filePath}:${tableLine} Parameter at ${path} has missing or empty 'name'`);
+    errors.push(
+      `${filePath}:${tableLine} Parameter at ${path} has missing or empty 'name'`,
+    );
   }
 
   if (typeof param.type !== 'string' || param.type.trim() === '') {
-    errors.push(`${filePath}:${tableLine} Parameter at ${path} has missing or empty 'type'`);
+    errors.push(
+      `${filePath}:${tableLine} Parameter at ${path} has missing or empty 'type'`,
+    );
   }
 
-  if (typeof param.description !== 'string' || param.description.trim() === '') {
-    errors.push(`${filePath}:${tableLine} Parameter at ${path} has missing or empty 'description'`);
+  if (
+    typeof param.description !== 'string' ||
+    param.description.trim() === ''
+  ) {
+    errors.push(
+      `${filePath}:${tableLine} Parameter at ${path} has missing or empty 'description'`,
+    );
   }
 
   if (param.isOptional !== undefined && typeof param.isOptional !== 'boolean') {
@@ -143,7 +159,9 @@ function validateParameter(param, path, tableLine, filePath) {
         const prop = param.properties[i];
         const propPath = `${path}[${param.name ?? i}].properties[${i}]`;
         if (typeof prop !== 'object' || prop === null) {
-          errors.push(`${filePath}:${tableLine} Property at ${propPath} is not an object`);
+          errors.push(
+            `${filePath}:${tableLine} Property at ${propPath} is not an object`,
+          );
           continue;
         }
         if (typeof prop.type !== 'string' || prop.type.trim() === '') {
@@ -178,18 +196,26 @@ function validateTable(table) {
 
   const result = extractContentProp(table.block, 0);
   if (!result) {
-    errors.push(`${table.filePath}:${table.line} PropertiesTable missing 'content' prop`);
+    errors.push(
+      `${table.filePath}:${table.line} PropertiesTable missing 'content' prop`,
+    );
     return;
   }
 
-  const { value: content, error: evalError } = evaluateExpression(result.expression);
+  const { value: content, error: evalError } = evaluateExpression(
+    result.expression,
+  );
   if (evalError) {
-    errors.push(`${table.filePath}:${table.line} Cannot evaluate content expression: ${evalError}`);
+    errors.push(
+      `${table.filePath}:${table.line} Cannot evaluate content expression: ${evalError}`,
+    );
     return;
   }
 
   if (!Array.isArray(content)) {
-    errors.push(`${table.filePath}:${table.line} PropertiesTable 'content' is not an array`);
+    errors.push(
+      `${table.filePath}:${table.line} PropertiesTable 'content' is not an array`,
+    );
     return;
   }
 

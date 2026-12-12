@@ -120,7 +120,9 @@ function findProviderSource(dir) {
 
   const entries = fs.readdirSync(srcDir);
   // Prefer *-provider.ts (but not test files)
-  const providerTs = entries.find(e => e.endsWith('-provider.ts') && !e.endsWith('.test.ts'));
+  const providerTs = entries.find(
+    e => e.endsWith('-provider.ts') && !e.endsWith('.test.ts'),
+  );
   if (providerTs) return path.join(srcDir, providerTs);
 
   // Fall back to index.ts
@@ -134,7 +136,9 @@ function detectCapabilitiesFromSource(filePath) {
   const content = fs.readFileSync(filePath, 'utf8');
   const capabilities = new Set();
 
-  for (const [modelType, capability] of Object.entries(MODEL_TYPE_TO_CAPABILITY)) {
+  for (const [modelType, capability] of Object.entries(
+    MODEL_TYPE_TO_CAPABILITY,
+  )) {
     // Match patterns like ": LanguageModelV3" or "=> LanguageModelV3" or "(modelId): LanguageModelV3"
     const pattern = new RegExp(`[:(]\\s*${modelType}\\b`, 'g');
     if (pattern.test(content)) {
@@ -252,14 +256,19 @@ function main() {
 
   if (process.argv.includes('--check')) {
     if (!fs.existsSync(OUT_FILE)) {
-      console.error(`Missing ${path.relative(ROOT, OUT_FILE)}; run pnpm arch:capabilities`);
+      console.error(
+        `Missing ${path.relative(ROOT, OUT_FILE)}; run pnpm arch:capabilities`,
+      );
       process.exit(1);
     }
     const committed = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
     const same =
-      JSON.stringify(committed.providers) === JSON.stringify(matrix.providers) &&
-      JSON.stringify(committed.capabilities) === JSON.stringify(matrix.capabilities) &&
-      JSON.stringify(committed.gatewayModels) === JSON.stringify(matrix.gatewayModels);
+      JSON.stringify(committed.providers) ===
+        JSON.stringify(matrix.providers) &&
+      JSON.stringify(committed.capabilities) ===
+        JSON.stringify(matrix.capabilities) &&
+      JSON.stringify(committed.gatewayModels) ===
+        JSON.stringify(matrix.gatewayModels);
     if (!same) {
       console.error(
         `Stale capability matrix: ${path.relative(ROOT, OUT_FILE)} is out of date. Run \`pnpm arch:capabilities\` and commit.`,
@@ -277,9 +286,13 @@ function main() {
   console.log('\nCapability Matrix\n');
   console.log(`Providers scanned: ${matrix.providers.length}`);
   console.log('');
-  for (const [capability, providerList] of Object.entries(matrix.capabilities)) {
+  for (const [capability, providerList] of Object.entries(
+    matrix.capabilities,
+  )) {
     if (providerList.length > 0) {
-      console.log(`${capability} (${providerList.length}): ${providerList.join(', ')}`);
+      console.log(
+        `${capability} (${providerList.length}): ${providerList.join(', ')}`,
+      );
     }
   }
   console.log(`\nGateway models: ${matrix.gatewayModels.total}`);

@@ -39,17 +39,29 @@ const generators = {
     // Canonical provider scaffolding lives in tools/create-ai-provider.
     // This branch forwards so `pnpm generate provider` keeps working.
     const { spawn } = await import('node:child_process');
-    const createScript = path.join(ROOT, 'tools', 'create-ai-provider', 'src', 'index.js');
-    const child = spawn(process.execPath, [createScript, name, '--no-install'], {
-      stdio: 'inherit',
-    });
+    const createScript = path.join(
+      ROOT,
+      'tools',
+      'create-ai-provider',
+      'src',
+      'index.js',
+    );
+    const child = spawn(
+      process.execPath,
+      [createScript, name, '--no-install'],
+      {
+        stdio: 'inherit',
+      },
+    );
     child.on('exit', code => process.exit(code ?? 1));
   },
 
   adapter() {
     const targetDir = path.join(ROOT, 'packages', 'adapters', name);
     if (fs.existsSync(targetDir)) {
-      console.error(`❌ Adapter "${name}" already exists at packages/adapters/${name}`);
+      console.error(
+        `❌ Adapter "${name}" already exists at packages/adapters/${name}`,
+      );
       process.exit(1);
     }
     fs.mkdirSync(path.join(targetDir, 'src'), { recursive: true });
@@ -94,7 +106,9 @@ const generators = {
 
     const targetDir = path.join(ROOT, 'examples', level, name);
     if (fs.existsSync(targetDir)) {
-      console.error(`❌ Example "${name}" already exists at examples/${level}/${name}`);
+      console.error(
+        `❌ Example "${name}" already exists at examples/${level}/${name}`,
+      );
       process.exit(1);
     }
     fs.mkdirSync(targetDir, { recursive: true });
@@ -131,7 +145,9 @@ const generators = {
 if (generators[type]) {
   generators[type]();
 } else {
-  console.error(`❌ Unknown type: "${type}". Use: provider, adapter, or example`);
+  console.error(
+    `❌ Unknown type: "${type}". Use: provider, adapter, or example`,
+  );
   showHelp();
   process.exit(1);
 }

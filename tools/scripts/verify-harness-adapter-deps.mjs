@@ -22,13 +22,21 @@ const PROVIDERS_DIR = path.join(ROOT, 'packages', 'providers');
 
 const HARNESS_BASE = '@ai-toolkit/harness';
 const HARNESS_ADAPTER = '@ai-toolkit/harness-acp';
-const HARNESS_REQUIRED_DEPS = ['@ai-toolkit/provider', '@ai-toolkit/provider-utils'];
+const HARNESS_REQUIRED_DEPS = [
+  '@ai-toolkit/provider',
+  '@ai-toolkit/provider-utils',
+];
 const HARNESS_BASE_REQUIRED_DEPS = ['@ai-toolkit/provider'];
-const HARNESS_ADAPTER_REQUIRED_DEPS = ['@ai-toolkit/provider', '@ai-toolkit/provider-utils'];
+const HARNESS_ADAPTER_REQUIRED_DEPS = [
+  '@ai-toolkit/provider',
+  '@ai-toolkit/provider-utils',
+];
 // Per-agent harness profile packages (e.g. harness-claude-code, harness-pi, …)
 // Excludes base (@ai-toolkit/harness) and adapter (@ai-toolkit/harness-acp).
 const isHarnessProfile = name =>
-  name.startsWith('@ai-toolkit/harness-') && name !== HARNESS_BASE && name !== HARNESS_ADAPTER;
+  name.startsWith('@ai-toolkit/harness-') &&
+  name !== HARNESS_BASE &&
+  name !== HARNESS_ADAPTER;
 
 const errors = [];
 const warnings = [];

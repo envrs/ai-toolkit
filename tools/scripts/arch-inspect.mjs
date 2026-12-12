@@ -45,7 +45,11 @@ function getPackageLayer(domain, sub) {
     const mapping = LAYER_BY_DOMAIN[domain];
     return (
       mapping[sub] ||
-      (domain === 'core' ? 'runtime' : domain === 'validation' ? 'foundation' : 'experience')
+      (domain === 'core'
+        ? 'runtime'
+        : domain === 'validation'
+          ? 'foundation'
+          : 'experience')
     );
   }
   return LAYER_BY_DOMAIN[domain] || 'unknown';
@@ -189,13 +193,21 @@ function main() {
   }
 
   // Missing metadata
-  const missingStability = packages.filter(p => !p.stability || p.stability === 'missing');
-  const missingOwners = packages.filter(p => !p.owners || p.owners.length === 0);
+  const missingStability = packages.filter(
+    p => !p.stability || p.stability === 'missing',
+  );
+  const missingOwners = packages.filter(
+    p => !p.owners || p.owners.length === 0,
+  );
   if (missingStability.length > 0) {
-    console.log(`\nPackages missing stability: ${missingStability.map(p => p.name).join(', ')}`);
+    console.log(
+      `\nPackages missing stability: ${missingStability.map(p => p.name).join(', ')}`,
+    );
   }
   if (missingOwners.length > 0) {
-    console.log(`Packages missing owners: ${missingOwners.map(p => p.name).join(', ')}`);
+    console.log(
+      `Packages missing owners: ${missingOwners.map(p => p.name).join(', ')}`,
+    );
   }
 
   // Cross-layer dependencies
@@ -229,7 +241,9 @@ function main() {
 
   // Capability matrix summary
   if (matrix) {
-    console.log('\n--- Capability matrix (from build/capability-matrix.json) ---');
+    console.log(
+      '\n--- Capability matrix (from build/capability-matrix.json) ---',
+    );
     console.log(`Providers with capabilities: ${matrix.providers.length}`);
     for (const [cap, providerList] of Object.entries(matrix.capabilities)) {
       if (providerList.length > 0) {
@@ -241,7 +255,9 @@ function main() {
       'Run "pnpm arch:capabilities" to regenerate. Run "pnpm arch:deps" for full dependency direction validation.',
     );
   } else {
-    console.log('\nCapability matrix not generated. Run "pnpm arch:capabilities" first.');
+    console.log(
+      '\nCapability matrix not generated. Run "pnpm arch:capabilities" first.',
+    );
   }
 
   console.log('\n=== End inspection ===\n');

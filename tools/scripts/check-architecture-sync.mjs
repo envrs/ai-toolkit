@@ -118,7 +118,9 @@ function validateWorkspace() {
     }
   }
 
-  info(`Workspace: ${implementedCount} implemented, ${futureCount} future domains`);
+  info(
+    `Workspace: ${implementedCount} implemented, ${futureCount} future domains`,
+  );
 }
 
 // Validate domain mapping document
@@ -237,7 +239,9 @@ function validateDependencyRules() {
 
   for (const domain of newDomains) {
     if (!content.includes(domain)) {
-      warn(`DEPENDENCY_RULES.md may be missing dependency rules for: ${domain}`);
+      warn(
+        `DEPENDENCY_RULES.md may be missing dependency rules for: ${domain}`,
+      );
     }
   }
 
@@ -257,7 +261,9 @@ function main() {
   validateDependencyRules();
 
   console.log(`\n${'='.repeat(50)}`);
-  console.log(`Validation complete: ${errors.length} errors, ${warnings.length} warnings`);
+  console.log(
+    `Validation complete: ${errors.length} errors, ${warnings.length} warnings`,
+  );
 
   if (errors.length > 0) {
     console.log('\n❌ Validation failed');

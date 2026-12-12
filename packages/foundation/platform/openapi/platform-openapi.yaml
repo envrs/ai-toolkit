@@ -84,7 +84,8 @@ paths:
           required: true
           schema:
             type: string
-            enum: [providers, models, gateways, tools, templates, recipes, content]
+            enum:
+              [providers, models, gateways, tools, templates, recipes, content]
         - name: q
           in: query
           schema:
@@ -224,7 +225,19 @@ components:
           enum: [content, registry, package-source, generated]
     PlatformRecord:
       type: object
-      required: [id, type, slug, name, description, status, tags, links, source, updatedAt]
+      required:
+        [
+          id,
+          type,
+          slug,
+          name,
+          description,
+          status,
+          tags,
+          links,
+          source,
+          updatedAt,
+        ]
       properties:
         id:
           type: string

@@ -9,7 +9,8 @@ var __esm = (fn, res) =>
     return res;
   };
 var __export = (target, all) => {
-  for (var name in all) __defProp(target, name, { get: all[name], enumerable: true });
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
 };
 
 // package.json
@@ -99,7 +100,8 @@ var tsup_config_default = defineConfig([
     sourcemap: true,
     define: {
       __PACKAGE_VERSION__: JSON.stringify(
-        (await Promise.resolve().then(() => (init_package(), package_exports))).default.version,
+        (await Promise.resolve().then(() => (init_package(), package_exports)))
+          .default.version,
       ),
     },
   },
