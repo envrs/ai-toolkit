@@ -24,7 +24,8 @@ const ROOT = path.resolve(__dirname, '../..');
 
 const args = process.argv.slice(2);
 const WRITE = args.includes('--write');
-const DOMAIN_FILTER = args.find(a => a.startsWith('--domain='))?.split('=')[1] ?? null;
+const DOMAIN_FILTER =
+  args.find(a => a.startsWith('--domain='))?.split('=')[1] ?? null;
 
 const DOMAIN_MAP = {
   'packages/core': 'core',
@@ -73,7 +74,9 @@ function main() {
     byDomain[domain].push(ref);
   }
 
-  const domains = DOMAIN_FILTER ? [DOMAIN_FILTER] : Object.keys(byDomain).sort();
+  const domains = DOMAIN_FILTER
+    ? [DOMAIN_FILTER]
+    : Object.keys(byDomain).sort();
 
   console.log('\nSplit TS References\n');
   console.log(`Total references: ${tsconfig.references.length}`);

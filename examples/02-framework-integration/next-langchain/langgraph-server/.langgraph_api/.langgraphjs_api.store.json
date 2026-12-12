@@ -1,1 +1,4 @@
-{"json":{"data":[],"vectors":[]},"meta":{"values":{"data":["map"],"vectors":["map"]},"v":1}}
+{
+  "json": { "data": [], "vectors": [] },
+  "meta": { "values": { "data": ["map"], "vectors": ["map"] }, "v": 1 }
+}

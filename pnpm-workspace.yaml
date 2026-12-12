@@ -1,3 +1,11 @@
+# pnpm-only settings live here instead of .npmrc so that npm does not warn
+# about unsupported config keys. See https://pnpm.io/settings.
+autoInstallPeers: true
+linkWorkspacePackages: true
+publicHoistPattern:
+  - '*eslint*'
+  - '*prettier*'
+
 packages:
   # Domain-based organization (AI Development Toolkit architecture)
   # Foundation layer (L0) - types, runtime, provider, capabilities

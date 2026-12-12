@@ -25,7 +25,14 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const PACKAGES = path.join(ROOT, 'packages');
-const _PRUNE = new Set(['node_modules', 'dist', '.git', 'build', '.turbo', 'coverage']);
+const _PRUNE = new Set([
+  'node_modules',
+  'dist',
+  '.git',
+  'build',
+  '.turbo',
+  'coverage',
+]);
 
 // Map of package directory name -> target domain
 const DOMAIN_MAP = {
@@ -144,7 +151,11 @@ function readAllPackageDirs() {
 
   // Scan flat packages/
   for (const entry of fs.readdirSync(PACKAGES, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name === 'node_modules')
+    if (
+      !entry.isDirectory() ||
+      entry.name.startsWith('.') ||
+      entry.name === 'node_modules'
+    )
       continue;
     const dir = path.join(PACKAGES, entry.name);
     if (!fs.existsSync(path.join(dir, 'package.json'))) continue;
@@ -210,7 +221,10 @@ function readAllPackageDirs() {
 }
 
 function updateExtendsPath(tsconfig, pkgDirRel) {
-  if (!tsconfig.extends || !tsconfig.extends.startsWith('./node_modules/@khulnasoft/ai-tsconfig/'))
+  if (
+    !tsconfig.extends ||
+    !tsconfig.extends.startsWith('./node_modules/@khulnasoft/ai-tsconfig/')
+  )
     return false;
   const oldExtends = tsconfig.extends;
   const depth = pkgDirRel.split('/').length;
@@ -259,7 +273,9 @@ function updateReferences(tsconfig, fromDir, pkgName, allDirs, newPkgDirRel) {
         }
         return p;
       });
-      if (newPaths.some((p, i) => p !== tsconfig.compilerOptions.paths[key][i])) {
+      if (
+        newPaths.some((p, i) => p !== tsconfig.compilerOptions.paths[key][i])
+      ) {
         tsconfig.compilerOptions.paths[key] = newPaths;
         changed = true;
       }
@@ -314,7 +330,11 @@ function main() {
   const pkgName = explicitPkg;
 
   const domainArg = args.find(a => a.startsWith('--domain='));
-  const targetDomain = domainArg ? domainArg.split('=')[1] : pkgName ? DOMAIN_MAP[pkgName] : null;
+  const targetDomain = domainArg
+    ? domainArg.split('=')[1]
+    : pkgName
+      ? DOMAIN_MAP[pkgName]
+      : null;
 
   if (!pkgName) {
     console.error(
@@ -325,7 +345,9 @@ function main() {
   }
 
   if (!targetDomain) {
-    console.error(`Unknown package: "${pkgName}". Specify --domain=<domain> explicitly.`);
+    console.error(
+      `Unknown package: "${pkgName}". Specify --domain=<domain> explicitly.`,
+    );
     process.exit(1);
   }
 
@@ -338,7 +360,9 @@ function main() {
   }
 
   if (pkg.domain !== 'legacy') {
-    console.log(`Package "${pkgName}" is already in domain "${pkg.domain}" (${pkg.dir})`);
+    console.log(
+      `Package "${pkgName}" is already in domain "${pkg.domain}" (${pkg.dir})`,
+    );
     process.exit(0);
   }
 
@@ -366,7 +390,8 @@ function main() {
       const original = JSON.parse(JSON.stringify(tsconfig));
 
       const logChanges = (oldVal, newVal, label) => {
-        if (oldVal !== newVal) console.log(`    ${label}: ${oldVal} -> ${newVal}`);
+        if (oldVal !== newVal)
+          console.log(`    ${label}: ${oldVal} -> ${newVal}`);
       };
 
       // Update extends path
@@ -406,7 +431,9 @@ function main() {
   // Step 4: Update ALL packages that reference this package
   const referencing = findReferencingTsconfigs(pkgName, allDirs);
   if (referencing.length > 0) {
-    console.log(`  Found ${referencing.length} package(s) referencing "${pkgName}"`);
+    console.log(
+      `  Found ${referencing.length} package(s) referencing "${pkgName}"`,
+    );
     for (const { tsconfigPath, dir, tsconfig } of referencing) {
       // Skip the moved package itself
       if (dir === newRel) continue;
@@ -435,7 +462,9 @@ function main() {
         changed = true;
       }
       if (!manifest.owners) {
-        manifest.owners = [OWNER_MAP[targetDomain] || '@khulnasoft/ai-toolkit-maintainers'];
+        manifest.owners = [
+          OWNER_MAP[targetDomain] || '@khulnasoft/ai-toolkit-maintainers',
+        ];
         changed = true;
       }
 
@@ -460,7 +489,9 @@ function main() {
         }
       }
       if (Object.keys(pathScripts).length > 0) {
-        console.log('  Scripts with potential relative paths (manual review needed):');
+        console.log(
+          '  Scripts with potential relative paths (manual review needed):',
+        );
         for (const [name, script] of Object.entries(pathScripts)) {
           console.log(`    ${name}: ${script}`);
         }
