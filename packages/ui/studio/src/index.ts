@@ -57,7 +57,7 @@ export function createStudioDashboard(): Studio {
       pathname: '/api/platform/v1/catalog',
       searchParams: new URLSearchParams(),
     };
-    const response = await api.handle(request);
+    const response = await api(request);
     const body = response.body as {
       version: string;
       records: Array<{ type: string; name: string; description: string }>;

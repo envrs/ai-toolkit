@@ -3,8 +3,7 @@
   "name": "ai-monorepo",
   "scripts": {
     "build": "turbo build --concurrency 2",
-    "build:examples": "turbo build --filter=@example/*",
-    "build:packages": "turbo build --filter=@ai-toolkit/* --concurrency 2",
+    "build:packages": "turbo build --filter './packages/**' --concurrency 2",
     "build:core": "turbo build:core",
     "build:providers": "turbo build:providers",
     "build:adapters": "turbo build:adapters",
