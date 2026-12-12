@@ -1,4 +1,5 @@
 import { betterAuth } from 'better-auth';
+import { organization } from 'better-auth/plugins';
 import { pool } from '@/lib/db';
 
 const baseURL =
@@ -43,6 +44,16 @@ export const auth = betterAuth({
             : []),
         ]
       : []),
+  ],
+  plugins: [
+    organization({
+      organizationLimit: 10,
+      membershipLimit: 50,
+      invitationExpiresIn: 60 * 60 * 24 * 2,
+      async sendInvitationEmail() {
+        // The team screen returns this one-time link for the inviter to share.
+      },
+    }),
   ],
   session: {
     expiresIn: 60 * 60 * 24 * 7,

@@ -3,13 +3,20 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { AuthForm } from '@/components/auth-form';
 import { auth } from '@/lib/auth';
+import { safeInternalPath } from '@/lib/safe-path';
 
 export const metadata: Metadata = {
   title: 'Sign in — AI Gateway',
 };
 
-export default async function SignInPage() {
+export default async function SignInPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
+  const redirectTo = safeInternalPath(next);
   const session = await auth.api.getSession({ headers: await headers() });
-  if (session?.user) redirect('/keys');
-  return <AuthForm mode="sign-in" />;
+  if (session?.user) redirect(redirectTo);
+  return <AuthForm mode="sign-in" redirectTo={redirectTo} />;
 }

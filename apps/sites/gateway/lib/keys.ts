@@ -1,14 +1,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, isNull } from 'drizzle-orm';
 import type { ApiKeyRecord, KeyStore } from '@ai-toolkit/security-auth';
 import { db } from './db';
 import { gatewayApiKeys } from './db/schema';
 
 /**
- * File-backed key store for development. Keys live in
- * `$GATEWAY_DATA_DIR/keys.json` (gitignored). Production should swap this
- * for a database behind the same `KeyStore` interface.
+ * Legacy file-backed key store retained to validate existing local keys.
+ * New keys are stored in Neon through DatabaseKeyStore.
  */
 export class FileKeyStore implements KeyStore {
   private readonly file: string;
@@ -64,10 +63,12 @@ export class DatabaseKeyStore implements KeyStore {
     record: ApiKeyRecord,
     ownerId = record.tenantId,
     label = 'API key',
+    organizationId?: string,
   ): Promise<void> {
     await db.insert(gatewayApiKeys).values({
       id: record.id,
       ownerId,
+      organizationId: organizationId ?? null,
       keyHash: record.keyHash,
       salt: record.salt,
       tenantId: record.tenantId,
@@ -112,7 +113,27 @@ export class DatabaseKeyStore implements KeyStore {
         revoked: gatewayApiKeys.revoked,
       })
       .from(gatewayApiKeys)
-      .where(eq(gatewayApiKeys.ownerId, ownerId))
+      .where(
+        and(
+          eq(gatewayApiKeys.ownerId, ownerId),
+          isNull(gatewayApiKeys.organizationId),
+        ),
+      )
+      .orderBy(desc(gatewayApiKeys.createdAt));
+  }
+
+  async listForOrganization(organizationId: string): Promise<ManagedApiKey[]> {
+    return db
+      .select({
+        id: gatewayApiKeys.id,
+        label: gatewayApiKeys.label,
+        createdAt: gatewayApiKeys.createdAt,
+        expiresAt: gatewayApiKeys.expiresAt,
+        budgetCap: gatewayApiKeys.budgetCap,
+        revoked: gatewayApiKeys.revoked,
+      })
+      .from(gatewayApiKeys)
+      .where(eq(gatewayApiKeys.organizationId, organizationId))
       .orderBy(desc(gatewayApiKeys.createdAt));
   }
 
@@ -124,6 +145,25 @@ export class DatabaseKeyStore implements KeyStore {
         and(
           eq(gatewayApiKeys.id, id),
           eq(gatewayApiKeys.ownerId, ownerId),
+          isNull(gatewayApiKeys.organizationId),
+          eq(gatewayApiKeys.revoked, false),
+        ),
+      )
+      .returning({ id: gatewayApiKeys.id });
+    return revoked.length > 0;
+  }
+
+  async revokeForOrganization(
+    organizationId: string,
+    id: string,
+  ): Promise<boolean> {
+    const revoked = await db
+      .update(gatewayApiKeys)
+      .set({ revoked: true })
+      .where(
+        and(
+          eq(gatewayApiKeys.id, id),
+          eq(gatewayApiKeys.organizationId, organizationId),
           eq(gatewayApiKeys.revoked, false),
         ),
       )

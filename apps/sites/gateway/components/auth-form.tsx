@@ -5,7 +5,13 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { authClient } from '@/lib/auth-client';
 
-export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
+export function AuthForm({
+  mode,
+  redirectTo = '/keys',
+}: {
+  mode: 'sign-in' | 'sign-up';
+  redirectTo?: string;
+}) {
   const router = useRouter();
   const isSignUp = mode === 'sign-up';
   const [name, setName] = useState('');
@@ -32,7 +38,7 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         return;
       }
 
-      router.push('/keys');
+      router.push(redirectTo);
       router.refresh();
     } catch {
       setError('Unable to authenticate right now. Please try again.');
@@ -111,7 +117,9 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
 
         <p className="auth-switch">
           {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
-          <Link href={isSignUp ? '/sign-in' : '/sign-up'}>
+          <Link
+            href={`${isSignUp ? '/sign-in' : '/sign-up'}?next=${encodeURIComponent(redirectTo)}`}
+          >
             {isSignUp ? 'Sign in' : 'Create one'}
           </Link>
         </p>

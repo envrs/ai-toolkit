@@ -67,6 +67,7 @@ export default function HomePage() {
         <nav className="topnav" aria-label="Main navigation">
           <Link href="/models">Models</Link>
           <Link href="/keys">API keys</Link>
+          <Link href="/team">Teams</Link>
           <a href="#quickstarts">Quickstarts</a>
           <a href="#routing">Routing</a>
         </nav>

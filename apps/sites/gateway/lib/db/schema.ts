@@ -7,6 +7,7 @@ import {
   text,
   timestamp,
   bigint,
+  uniqueIndex,
 } from 'drizzle-orm/pg-core';
 
 export const user = pgTable('user', {
@@ -19,6 +20,59 @@ export const user = pgTable('user', {
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 });
 
+export const organization = pgTable('organization', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  slug: text('slug').notNull().unique(),
+  logo: text('logo'),
+  metadata: text('metadata'),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt'),
+});
+
+export const member = pgTable(
+  'member',
+  {
+    id: text('id').primaryKey(),
+    organizationId: text('organizationId')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    userId: text('userId')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    role: text('role').notNull().default('member'),
+    createdAt: timestamp('createdAt').notNull().defaultNow(),
+  },
+  table => [
+    uniqueIndex('member_org_user_unique').on(
+      table.organizationId,
+      table.userId,
+    ),
+    index('member_user_idx').on(table.userId),
+  ],
+);
+
+export const invitation = pgTable(
+  'invitation',
+  {
+    id: text('id').primaryKey(),
+    organizationId: text('organizationId')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    email: text('email').notNull(),
+    role: text('role'),
+    status: text('status').notNull().default('pending'),
+    expiresAt: timestamp('expiresAt').notNull(),
+    createdAt: timestamp('createdAt').notNull().defaultNow(),
+    inviterId: text('inviterId')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+  },
+  table => [
+    index('invitation_org_status_idx').on(table.organizationId, table.status),
+  ],
+);
+
 export const session = pgTable(
   'session',
   {
@@ -29,6 +83,7 @@ export const session = pgTable(
     updatedAt: timestamp('updatedAt').notNull().defaultNow(),
     ipAddress: text('ipAddress'),
     userAgent: text('userAgent'),
+    activeOrganizationId: text('activeOrganizationId'),
     userId: text('userId')
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),
@@ -75,6 +130,7 @@ export const gatewayApiKeys = pgTable(
   {
     id: text('id').primaryKey(),
     ownerId: text('ownerId').notNull(),
+    organizationId: text('organizationId'),
     keyHash: text('keyHash').notNull(),
     salt: text('salt').notNull(),
     tenantId: text('tenantId').notNull(),
@@ -91,6 +147,10 @@ export const gatewayApiKeys = pgTable(
   table => [
     index('gateway_api_keys_owner_created_idx').on(
       table.ownerId,
+      table.createdAt,
+    ),
+    index('gateway_api_keys_org_created_idx').on(
+      table.organizationId,
       table.createdAt,
     ),
   ],

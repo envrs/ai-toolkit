@@ -4,6 +4,7 @@ import { createApiKey } from '@ai-toolkit/security-auth';
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
+import { getOrganizationAccess } from '@/lib/teams';
 import { DatabaseKeyStore } from '@/lib/keys';
 
 export type CreateKeyState = {
@@ -55,15 +56,35 @@ export async function createApiKeyAction(
   }
 
   const ownerId = session.user.id;
+  const organizationValue = formData.get('organizationId');
+  if (organizationValue !== null && typeof organizationValue !== 'string') {
+    return { error: 'The selected workspace is unavailable.' };
+  }
+  const organizationId = organizationValue?.trim() || undefined;
+  if (organizationId && organizationId.length > 128) {
+    return { error: 'The selected workspace is unavailable.' };
+  }
+  if (organizationId) {
+    const organizationAccess = await getOrganizationAccess(
+      ownerId,
+      organizationId,
+    );
+    if (!organizationAccess?.canManage) {
+      return {
+        error: 'Only workspace owners and admins can create team keys.',
+      };
+    }
+  }
+
   const { record, secret } = createApiKey({
-    tenantId: ownerId,
+    tenantId: organizationId ?? ownerId,
     scopes: ['gateway:chat'],
     budgetCap,
     expiresAt,
   });
 
   try {
-    await new DatabaseKeyStore().save(record, ownerId, label);
+    await new DatabaseKeyStore().save(record, ownerId, label, organizationId);
   } catch {
     return { error: 'We could not create this key. Please try again.' };
   }
@@ -74,6 +95,7 @@ export async function createApiKeyAction(
 
 export async function revokeApiKeyAction(
   id: string,
+  organizationId?: string,
 ): Promise<{ ok: boolean; error?: string }> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user)
@@ -81,12 +103,31 @@ export async function revokeApiKeyAction(
   if (!/^[a-f0-9]{16}$/.test(id)) {
     return { ok: false, error: 'That key could not be found.' };
   }
+  if (
+    organizationId !== undefined &&
+    (typeof organizationId !== 'string' || organizationId.length > 128)
+  ) {
+    return { ok: false, error: 'That workspace is unavailable.' };
+  }
 
   try {
-    const revoked = await new DatabaseKeyStore().revokeForOwner(
-      session.user.id,
-      id,
-    );
+    const store = new DatabaseKeyStore();
+    let revoked: boolean;
+    if (organizationId) {
+      const access = await getOrganizationAccess(
+        session.user.id,
+        organizationId,
+      );
+      if (!access?.canManage) {
+        return {
+          ok: false,
+          error: 'Only workspace owners and admins can revoke team keys.',
+        };
+      }
+      revoked = await store.revokeForOrganization(organizationId, id);
+    } else {
+      revoked = await store.revokeForOwner(session.user.id, id);
+    }
     if (!revoked)
       return {
         ok: false,
