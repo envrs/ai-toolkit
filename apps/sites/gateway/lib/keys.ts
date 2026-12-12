@@ -1,6 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { and, desc, eq } from 'drizzle-orm';
 import type { ApiKeyRecord, KeyStore } from '@ai-toolkit/security-auth';
+import { db } from './db';
+import { gatewayApiKeys } from './db/schema';
 
 /**
  * File-backed key store for development. Keys live in
@@ -44,5 +47,96 @@ export class FileKeyStore implements KeyStore {
 
   async findById(id: string): Promise<ApiKeyRecord | undefined> {
     return this.load().get(id);
+  }
+}
+
+export interface ManagedApiKey {
+  id: string;
+  label: string;
+  createdAt: number;
+  expiresAt: number | null;
+  budgetCap: number | null;
+  revoked: boolean;
+}
+
+export class DatabaseKeyStore implements KeyStore {
+  async save(
+    record: ApiKeyRecord,
+    ownerId = record.tenantId,
+    label = 'API key',
+  ): Promise<void> {
+    await db.insert(gatewayApiKeys).values({
+      id: record.id,
+      ownerId,
+      keyHash: record.keyHash,
+      salt: record.salt,
+      tenantId: record.tenantId,
+      label,
+      scopes: [...record.scopes],
+      budgetCap: record.budgetCap ?? null,
+      expiresAt: record.expiresAt ?? null,
+      createdAt: record.createdAt,
+      revoked: record.revoked ?? false,
+    });
+  }
+
+  async findById(id: string): Promise<ApiKeyRecord | undefined> {
+    const [record] = await db
+      .select()
+      .from(gatewayApiKeys)
+      .where(eq(gatewayApiKeys.id, id))
+      .limit(1);
+
+    if (!record) return undefined;
+    return {
+      id: record.id,
+      keyHash: record.keyHash,
+      salt: record.salt,
+      tenantId: record.tenantId,
+      scopes: record.scopes,
+      ...(record.budgetCap === null ? {} : { budgetCap: record.budgetCap }),
+      ...(record.expiresAt === null ? {} : { expiresAt: record.expiresAt }),
+      createdAt: record.createdAt,
+      revoked: record.revoked,
+    };
+  }
+
+  async listForOwner(ownerId: string): Promise<ManagedApiKey[]> {
+    return db
+      .select({
+        id: gatewayApiKeys.id,
+        label: gatewayApiKeys.label,
+        createdAt: gatewayApiKeys.createdAt,
+        expiresAt: gatewayApiKeys.expiresAt,
+        budgetCap: gatewayApiKeys.budgetCap,
+        revoked: gatewayApiKeys.revoked,
+      })
+      .from(gatewayApiKeys)
+      .where(eq(gatewayApiKeys.ownerId, ownerId))
+      .orderBy(desc(gatewayApiKeys.createdAt));
+  }
+
+  async revokeForOwner(ownerId: string, id: string): Promise<boolean> {
+    const revoked = await db
+      .update(gatewayApiKeys)
+      .set({ revoked: true })
+      .where(
+        and(
+          eq(gatewayApiKeys.id, id),
+          eq(gatewayApiKeys.ownerId, ownerId),
+          eq(gatewayApiKeys.revoked, false),
+        ),
+      )
+      .returning({ id: gatewayApiKeys.id });
+    return revoked.length > 0;
+  }
+}
+
+export class GatewayKeyStore extends DatabaseKeyStore {
+  private readonly legacyFileStore = new FileKeyStore();
+
+  async findById(id: string): Promise<ApiKeyRecord | undefined> {
+    const databaseRecord = await super.findById(id);
+    return databaseRecord ?? this.legacyFileStore.findById(id);
   }
 }

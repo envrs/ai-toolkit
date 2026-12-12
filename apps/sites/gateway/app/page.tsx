@@ -66,6 +66,7 @@ export default function HomePage() {
         </Link>
         <nav className="topnav" aria-label="Main navigation">
           <Link href="/models">Models</Link>
+          <Link href="/keys">API keys</Link>
           <a href="#quickstarts">Quickstarts</a>
           <a href="#routing">Routing</a>
         </nav>
@@ -84,8 +85,8 @@ export default function HomePage() {
               applications. Route across providers and keep spend visible.
             </p>
           </div>
-          <Link className="button button-primary" href="#create-key">
-            Get started <span aria-hidden="true">↗</span>
+          <Link className="button button-primary" href="/keys">
+            Manage API keys <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
@@ -110,10 +111,15 @@ export default function HomePage() {
                   <span className="step-state">Start here</span>
                 </div>
                 <p>
-                  Team keys work in local development, CI, and external servers.
-                  Create one from your gateway project; the secret is shown
-                  once.
+                  Create a scoped key with an optional spend limit and expiry.
+                  The secret is shown once and can be revoked at any time.
                 </p>
+                <Link
+                  className="button button-secondary key-manager-link"
+                  href="/keys"
+                >
+                  Open API key manager <span aria-hidden="true">→</span>
+                </Link>
                 <div className="command-row">
                   <code>{keyCommand}</code>
                   <CopyButton value={keyCommand} label="Copy command" />

@@ -3,7 +3,7 @@ import {
   validateKey,
   type KeyContext,
 } from '@ai-toolkit/security-auth';
-import { FileKeyStore } from './keys';
+import { GatewayKeyStore } from './keys';
 
 export function extractBearer(req: Request): string | undefined {
   const header = req.headers.get('authorization');
@@ -32,7 +32,7 @@ export async function requireKey(
   }
   let context: KeyContext;
   try {
-    context = await validateKey(new FileKeyStore(), secret);
+    context = await validateKey(new GatewayKeyStore(), secret);
   } catch (error) {
     const status = error instanceof InvalidKeyError ? 401 : 500;
     return {

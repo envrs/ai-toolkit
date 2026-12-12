@@ -6,7 +6,7 @@
  */
 
 import { createApiKey } from '@ai-toolkit/security-auth';
-import { FileKeyStore } from '../lib/keys';
+import { DatabaseKeyStore } from '../lib/keys';
 
 function arg(name: string): string | undefined {
   const index = process.argv.indexOf(`--${name}`);
@@ -40,7 +40,7 @@ async function main() {
       ? Date.now() + expiresDays * 24 * 60 * 60 * 1000
       : undefined,
   });
-  await new FileKeyStore().save(record);
+  await new DatabaseKeyStore().save(record, tenant, 'CLI key');
 
   console.log(`key id:    ${record.id}`);
   console.log(`tenant:    ${record.tenantId}`);
