@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
-import { Footer, Nav } from './site';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+});
 
 export const metadata: Metadata = {
   title: 'AI Gateway — One API key. Every model.',
   description:
-    'Self-hosted AI gateway: provider routing with automatic failover and per-call spend tracking.',
+    'A team AI application platform for coding agents and projects. Route model requests across providers and track spend.',
 };
 
 export default function RootLayout({
@@ -13,19 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body
-        style={{
-          fontFamily: 'system-ui, -apple-system, sans-serif',
-          margin: 0,
-          color: '#171717',
-          background: '#fff',
-        }}
-      >
-        <Nav />
-        {children}
-        <Footer />
-      </body>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
