@@ -12,11 +12,27 @@ One API key for every model, with provider routing and spend tracking.
 
 ## Guardrails
 
-- **Budgets**: `pnpm keys:create --budget 25` caps a key. Over-cap chat calls
-  get `402` with current spend echoed. Uncapped keys skip the check.
+- **Budgets**: create a key with `pnpm keys:create --tenant acme --budget 25`
+  or set a spend limit in `/keys`. Over-cap chat calls get `402` with current
+  spend echoed. Uncapped keys skip the check.
 - **Rate limits**: 120 req/min per key by default
   (`GATEWAY_RATE_LIMIT_PER_MIN=` overrides). Over-limit calls get `429` with
   `X-RateLimit-*` headers. In-memory per instance.
+
+## API key management
+
+Visit `/keys` and sign in with email and password to manage personal keys or
+select a shared workspace. Keys are stored in Neon as salted scrypt hashes; a
+new secret is shown only once. Every read and mutation is scoped to the signed-in
+account or a verified organization membership. Owners and admins manage shared
+keys; members can view their metadata. This requires `DATABASE_URL` from Neon
+and a `BETTER_AUTH_SECRET` in the project environment.
+
+Create a shared team at `/team`, review members, and invite collaborators with a
+private 48-hour link. No email is sent by this demo; share the link only with the
+invited address. Owners/admins manage team keys; members can view key metadata.
+Existing development keys in `data/keys.json` remain accepted for compatibility,
+but new CLI and dashboard keys are stored in Neon.
 
 ## Setup
 
@@ -36,7 +52,8 @@ curl -N http://localhost:3000/v1/chat \
 ## How it works
 
 - **One key**: `Authorization: Bearer ak_…` validated by `@ai-toolkit/security-auth`
-  against `data/keys.json` (scrypt hashes only). Scopes enforced per route.
+  against Neon key records (salted scrypt hashes only). Legacy keys in
+  `data/keys.json` remain readable. Scopes are enforced per route.
 - **Routing**: `config/policy.json` → `@ai-toolkit/gateway-router`
   (`resolveCandidates`). The executor (`lib/executor.ts`) walks the ordered
   candidates and fails over on retryable errors (429/5xx/timeouts, see
@@ -51,7 +68,7 @@ tokens, cost}` to `data/usage.jsonl`, priced via
 ## Layout
 
 ```
-apps/gateway/
+apps/sites/gateway/
 ├── app/v1/chat/route.ts    # key → route → streamText → ledger
 ├── app/v1/models/route.ts  # public catalog
 ├── lib/{keys,providers,config,ledger}.ts
@@ -64,8 +81,8 @@ apps/gateway/
 
 ## Deploy
 
-Import the repo in Vercel, set **Root Directory** to `apps/gateway`.
-`apps/gateway/vercel.json` scopes install/build to this app and its workspace
+Import the repo in Vercel, set **Root Directory** to `apps/sites/gateway`.
+`apps/sites/gateway/vercel.json` scopes install/build to this app and its workspace
 dependencies. Add provider credentials (`OPENAI_API_KEY`, …) as environment
 variables. The playground talks to it via `AI_GATEWAY_URL` + `AI_GATEWAY_API_KEY`
 (see `examples/04-tools/playground/.env.example`).
