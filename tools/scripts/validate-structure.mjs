@@ -164,7 +164,6 @@ function collectPackageNames(root, category) {
   walk(root);
 }
 
-
 collectPackageNames(path.join(ROOT, 'examples'), 'examples');
 
 function readJson(file) {

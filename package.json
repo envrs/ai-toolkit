@@ -113,7 +113,10 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "core-js",
-      "esbuild"
+      "esbuild",
+      "msw",
+      "protobufjs",
+      "sharp"
     ],
     "overrides": {
       "tinyexec": "1.0.2"

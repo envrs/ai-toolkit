@@ -197,7 +197,7 @@ The architecture work is done when the repository has:
 | Document                                       | Purpose                                                  | Read when                                       |
 | ---------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------- |
 | `architecture/ARCHITECTURE_REFINEMENT_PLAN.md` | Detailed layer definitions, phases 0-5, success criteria | Planning implementation work                    |
-| (removed) implementation checklist              | Historical reference (file not present in repo)            | Use ADRs + current docs                         |
+| (removed) implementation checklist             | Historical reference (file not present in repo)          | Use ADRs + current docs                         |
 | `architecture/domain-mapping.md`               | Canonical package-to-domain mapping                      | Looking up where a package belongs              |
 | `architecture/model-capabilities.md`           | Provider capability matrix                               | Checking which providers support which features |
 | `architecture/provider-abstraction.md`         | Provider pattern and model types                         | Understanding provider implementation contract  |

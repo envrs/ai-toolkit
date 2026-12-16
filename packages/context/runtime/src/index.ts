@@ -1,3 +1,5 @@
+import { AITOOLKITError } from '@ai-toolkit/provider';
+
 export type RuntimeContext = {
   readonly executionId: string;
   readonly state: Record<string, unknown>;
@@ -11,6 +13,7 @@ export interface RuntimeTracker {
   track(executionId: string, state: Record<string, unknown>): void;
   end(executionId: string): void;
   getContext(executionId: string): RuntimeContext | undefined;
+  listContexts(): readonly RuntimeContext[];
 }
 
 export interface RuntimeContextManager {
@@ -21,12 +24,39 @@ export interface RuntimeContextManager {
   listContexts(): readonly RuntimeContext[];
 }
 
-export function createRuntimeContextManager(): RuntimeContextManager {
-  const contexts = new Map<string, RuntimeContext>();
-  let counter = 0;
+export class RuntimeContextError extends AITOOLKITError {
+  constructor(message: string) {
+    super({ name: 'AI_RuntimeContextError', message });
+  }
+}
 
-  const tracker = {
-    start: (executionId: string) => {
+function clone(context: RuntimeContext): RuntimeContext {
+  return {
+    ...context,
+    state: { ...context.state },
+    contextStack: [...context.contextStack],
+  };
+}
+
+function validateState(state: Record<string, unknown>): void {
+  if (typeof state !== 'object' || state === null || Array.isArray(state)) {
+    throw new RuntimeContextError('Runtime state must be a plain object.');
+  }
+}
+
+export function createRuntimeTracker(): RuntimeTracker {
+  const contexts = new Map<string, RuntimeContext>();
+
+  return {
+    start(executionId) {
+      if (!executionId) {
+        throw new RuntimeContextError('Execution id must be non-empty.');
+      }
+      if (contexts.has(executionId)) {
+        throw new RuntimeContextError(
+          `Runtime context "${executionId}" already exists.`,
+        );
+      }
       contexts.set(executionId, {
         executionId,
         state: {},
@@ -34,20 +64,45 @@ export function createRuntimeContextManager(): RuntimeContextManager {
         contextStack: [],
       });
     },
-    track: (executionId: string, state: Record<string, unknown>) => {
-      const ctx = contexts.get(executionId);
-      if (ctx) {
-        Object.assign(ctx.state, state);
+    track(executionId, state) {
+      validateState(state);
+      const context = contexts.get(executionId);
+      if (!context) {
+        throw new RuntimeContextError(
+          `Runtime context "${executionId}" not found.`,
+        );
       }
-    },
-    end: (executionId: string) => {
-      const ctx = contexts.get(executionId);
-      if (ctx) {
-        contexts.set(executionId, { ...ctx, endTime: Date.now() });
+      if (context.endTime !== undefined) {
+        throw new RuntimeContextError(
+          `Runtime context "${executionId}" is already closed.`,
+        );
       }
+      contexts.set(executionId, {
+        ...context,
+        state: { ...context.state, ...state },
+      });
     },
-    getContext: (executionId: string) => contexts.get(executionId),
+    end(executionId) {
+      const context = contexts.get(executionId);
+      if (!context) {
+        throw new RuntimeContextError(
+          `Runtime context "${executionId}" not found.`,
+        );
+      }
+      if (context.endTime !== undefined) return;
+      contexts.set(executionId, { ...context, endTime: Date.now() });
+    },
+    getContext(executionId) {
+      const context = contexts.get(executionId);
+      return context ? clone(context) : undefined;
+    },
+    listContexts: () => [...contexts.values()].map(clone),
   };
+}
+
+export function createRuntimeContextManager(): RuntimeContextManager {
+  const tracker = createRuntimeTracker();
+  let counter = 0;
 
   return {
     createContext: () => {
@@ -55,11 +110,9 @@ export function createRuntimeContextManager(): RuntimeContextManager {
       tracker.start(id);
       return id;
     },
-    trackState: tracker.track.bind(tracker),
-    getContext: tracker.getContext.bind(tracker),
-    closeContext: executionId => {
-      tracker.end(executionId);
-    },
-    listContexts: () => [...contexts.values()],
+    trackState: (executionId, state) => tracker.track(executionId, state),
+    getContext: executionId => tracker.getContext(executionId),
+    closeContext: executionId => tracker.end(executionId),
+    listContexts: () => tracker.listContexts(),
   };
 }
