@@ -9,10 +9,12 @@ Guide to the current architecture docs for this repository.
 ## Canonical (Current) Docs
 
 ### Start here
+
 - **[AGENTS.md](AGENTS.md)** — Repository structure, development commands, coding standards, provider architecture.
 - **[ARCHITECTURE_QUICK_REFERENCE.md](ARCHITECTURE_QUICK_REFERENCE.md)** — Day-to-day commands and navigation.
 
 ### Architecture (current state)
+
 - **[architecture/domain-mapping.md](architecture/domain-mapping.md)** — Canonical package-to-domain mapping (source of truth for package layout).
 - **[architecture/DEPENDENCY_RULES.md](architecture/DEPENDENCY_RULES.md)** — Allowed dependency directions/layers.
 - **[architecture/FUTURE_DOMAINS.md](architecture/FUTURE_DOMAINS.md)** — Domain inventory and implementation status.
@@ -23,6 +25,7 @@ Guide to the current architecture docs for this repository.
 - **[architecture/PACKAGE_INVENTORY.md](architecture/PACKAGE_INVENTORY.md)** — Package inventory (verify against workspace when in doubt).
 
 ### Decisions (ADRs)
+
 - **[ADR/](ADR/)** — Architecture decisions.
   - [ADR-004](ADR/004-runtime-and-capability-contracts.md) — Runtime/capability contracts
   - [ADR-005](ADR/005-workspace-topology-apps-as-consumers.md) — Workspace topology (**superseded**; `apps/` removed)
@@ -32,6 +35,7 @@ Guide to the current architecture docs for this repository.
   - [ADR-009](ADR/009-example-metadata-schema.md) — Example metadata schema
 
 ### Contributor workflow
+
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Contribution process.
 - **[CONTRIBUTOR_ONBOARDING.md](CONTRIBUTOR_ONBOARDING.md)** — Onboarding guide.
 - **[GETTING_STARTED.md](GETTING_STARTED.md)** — Usage/getting started.

@@ -408,19 +408,19 @@ cat CODEOWNERS
 
 ## Useful Files
 
-| File                                | Purpose                                 |
-| ----------------------------------- | --------------------------------------- |
-| `AGENTS.md` + `architecture/`       | Architecture overview + domain docs     |
-| `architecture/domain-mapping.md`    | Canonical package-to-domain mapping     |
-| `architecture/DEPENDENCY_RULES.md`  | Layer dependency rules                  |
-| `architecture/FUTURE_DOMAINS.md`    | Future domain implementation plans      |
-| `CONTRIBUTOR_ONBOARDING.md`         | New contributor guide                   |
+| File                                | Purpose                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| `AGENTS.md` + `architecture/`       | Architecture overview + domain docs                                     |
+| `architecture/domain-mapping.md`    | Canonical package-to-domain mapping                                     |
+| `architecture/DEPENDENCY_RULES.md`  | Layer dependency rules                                                  |
+| `architecture/FUTURE_DOMAINS.md`    | Future domain implementation plans                                      |
+| `CONTRIBUTOR_ONBOARDING.md`         | New contributor guide                                                   |
 | `ENHANCED_REFACTORING_STRUCTURE.md` | Historical refactoring/platform planning snapshot (superseded in parts) |
-| `CODEOWNERS`                        | Package ownership & review requirements |
-| `ADR/`                              | Architecture decisions                  |
-| `turbo.json`                        | Monorepo task configuration             |
-| `pnpm-workspace.yaml`               | Workspace definition                    |
-| `tsconfig.json`                     | TypeScript project references           |
+| `CODEOWNERS`                        | Package ownership & review requirements                                 |
+| `ADR/`                              | Architecture decisions                                                  |
+| `turbo.json`                        | Monorepo task configuration                                             |
+| `pnpm-workspace.yaml`               | Workspace definition                                                    |
+| `tsconfig.json`                     | TypeScript project references                                           |
 
 ---
 
