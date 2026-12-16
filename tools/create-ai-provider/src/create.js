@@ -128,25 +128,12 @@ TODO: document the \`@ai-toolkit/${ctx.name}\` provider.
 npm i @ai-toolkit/${ctx.name}
 \`\`\`
 `;
-  const siteDir = path.join(
-    REPO_ROOT,
-    'apps/docs/content/providers/ai-toolkit-providers',
-  );
   const canonPath = path.join(
     REPO_ROOT,
     `content/providers/01-ai-toolkit-providers/${num}-${ctx.name}.mdx`,
   );
-  const sitePath = path.join(siteDir, `${ctx.name}.mdx`);
   fs.writeFileSync(canonPath, canonical);
-  // Site mirror: numeric prefix stripped, H1 dropped (title from frontmatter).
-  fs.writeFileSync(sitePath, canonical.replace(`# ${title}\n\n`, ''));
-  const metaPath = path.join(siteDir, 'meta.json');
-  const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-  if (!meta.pages.includes(ctx.name)) {
-    meta.pages.push(ctx.name);
-    fs.writeFileSync(metaPath, `${JSON.stringify(meta, null, 2)}\n`);
-  }
-  return { canonPath, sitePath };
+  return { canonPath };
 }
 
 export function emitExampleStub(ctx) {

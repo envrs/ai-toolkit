@@ -69,10 +69,6 @@ examples/          ← Organized reference implementations (see registry.json)
 ├── 03-integrations/         → Provider-specific examples
 └── 04-tools/                → Developer tools and playgrounds
 
-apps/
-├── docs/          ← Main documentation site
-└── www/           ← Website / marketing
-
 tools/            ← Build & dev tools
 ```
 
@@ -117,15 +113,11 @@ ls examples/02-framework-integration/  # All framework examples
 
 ```bash
 # 1. Find an error in docs
-# 2. Edit files in apps/docs/content/
+# 2. Edit files in content/
 # 3. Submit PR
 
 # Example: Fix a typo
-code apps/docs/content/01-getting-started/index.mdx
-
-# Verify it renders locally
-pnpm --filter @ai-toolkit/apps dev:docs
-# Visit http://localhost:3000
+code content/docs/01-getting-started/index.mdx
 ```
 
 #### Path 2: Add a Simple Example (30 minutes)
@@ -398,7 +390,7 @@ code packages/adapters/react/src/use-chat.ts
 # - Implement in use-chat.ts
 # - Add tests in use-chat.test.ts
 # - Update types if needed
-# - Update docs in apps/docs/
+# - Update docs in content/
 
 # 4. Test
 pnpm test --filter=@ai-toolkit/react
@@ -442,16 +434,12 @@ pnpm test --filter=@example/my-provider
 
 ```bash
 # 1. Find what to improve
-code apps/docs/content/
+code content/
 
 # 2. Edit the markdown/mdx file
 # Most docs are self-contained files
 
-# 3. Preview locally
-pnpm --filter @ai-toolkit/apps dev:docs
-# Visit http://localhost:3000
-
-# 4. Commit and submit PR
+# 3. Commit and submit PR
 # No changeset needed for docs-only changes
 ```
 
@@ -549,6 +537,6 @@ pnpm build -- --verbose
 - **Contributing**: `CONTRIBUTING.md`
 - **Decisions**: `ADR/` directory
 - **Examples**: `examples/` directory
-- **Documentation**: `apps/docs/content/`
+- **Documentation**: `content/`
 
 **Happy contributing! 🎉**

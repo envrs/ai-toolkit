@@ -164,7 +164,7 @@ function collectPackageNames(root, category) {
   walk(root);
 }
 
-collectPackageNames(path.join(ROOT, 'apps'), 'apps');
+
 collectPackageNames(path.join(ROOT, 'examples'), 'examples');
 
 function readJson(file) {
@@ -343,18 +343,9 @@ for (const config of configs)
   if (!fs.existsSync(path.join(ROOT, config)))
     reportError(`Missing root config: ${config}`);
 
-// Docs are mirrored: root content/ is canonical (shipped by package prepack
-// scripts) and apps/docs/content/ is the derived Geistdocs site tree
-// (commit ebc7561). The site tree applies a mechanical migration:
-// numeric `NN-` prefixes stripped from every path segment, the leading H1
-// title dropped (title renders from frontmatter), code-fence metadata
-// rewritten (`filename=` -> `title=`, `highlight=".."` -> `{..}`,
-// `env` -> `dotenv`), plus site-only nav files (`**/meta.json`) and the
-// site-only `docs/elements/` section. Workflow: edit content/, then mirror
-// + transform into apps/docs/content. This check enforces (1) coverage: every
-// canonical page has a site counterpart, and (2) freshness: counterparts
-// match after normalizing the mechanical transform, so genuine editorial
-// drift in either tree surfaces as an error.
+// Docs mirror check: root content/ is canonical. If a derived docs site tree
+// exists at apps/docs/content/, enforce coverage + freshness after normalizing
+// the mechanical transform. If the site tree is absent (removed), skip.
 function stripNumericPrefix(rel) {
   return rel
     .split('/')
@@ -443,12 +434,9 @@ function collectFiles(dir, base = dir, out = new Map()) {
 const SITE_CONTENT_DIR = path.join(ROOT, 'apps/docs/content');
 const contentFiles = collectFiles(path.join(ROOT, 'content'));
 const siteContentFiles = collectFiles(SITE_CONTENT_DIR);
-// The docs site (apps/docs) was removed; content/ remains canonical. Skip the
-// mirror check when the site tree is absent instead of erroring on every page.
+// If a derived docs site mirror exists, enforce coverage/freshness; otherwise skip.
 if (!fs.existsSync(SITE_CONTENT_DIR)) {
-  reportWarning(
-    'Docs site tree missing (apps/docs/content): skipping mirror check',
-  );
+  // No derived docs site mirror present; content/ is the sole source.
 } else {
   // Map canonical path -> site path via numeric-prefix stripping.
   const siteByStripped = new Map();

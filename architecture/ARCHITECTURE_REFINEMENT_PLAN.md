@@ -1,5 +1,7 @@
 # Architecture Refinement Plan
 
+> **Status: Historical (superseded).** This plan reflects an earlier package taxonomy. For current structure/rules use `AGENTS.md`, `architecture/domain-mapping.md`, and `architecture/DEPENDENCY_RULES.md`.
+
 ## Purpose
 
 This plan refines the architecture assessment into a repository-specific roadmap for the current AI TOOLKIT monorepo. The repository already has strong foundations: ADRs, domain packaging, runtime contracts, provider breadth, framework adapters, and extensive docs/examples. The next step is not broad package proliferation; it is clarifying the platform layers and turning the existing structure into an explicit, enforceable system.

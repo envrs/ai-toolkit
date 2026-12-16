@@ -300,5 +300,5 @@ All planned domains have been implemented. See `architecture/FUTURE_DOMAINS.md` 
 
 ## Not in `packages/`
 
-- `tools/*`, `examples/*`, `apps/*` are separate workspaces; not migrated into domain groups.
+- `tools/*` and `examples/*` are separate workspaces; not migrated into domain groups.
 - `eslint-config-khulnasoft-ai` and `@khulnasoft/ai-tsconfig` live under `tools/` and stay there.

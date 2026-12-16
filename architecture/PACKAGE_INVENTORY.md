@@ -192,7 +192,7 @@ These providers depend only on `@ai-toolkit/provider` + `@ai-toolkit/provider-ut
 
 **Notes**:
 
-- `@ai-toolkit/design` is not published (no `publishConfig`). It provides design tokens and Tailwind presets for the docs/studio apps.
+- `@ai-toolkit/design` is not published (no `publishConfig`). It provides design tokens and Tailwind presets.
 - `@ai-toolkit/elements` is the main UI component package (shadcn-ready React components).
 - `@ai-toolkit/shadcn-ui` provides unstyled primitives consumed by `@ai-toolkit/elements`.
 
