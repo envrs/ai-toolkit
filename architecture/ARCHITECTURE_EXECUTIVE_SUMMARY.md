@@ -1,5 +1,7 @@
 # Architecture Executive Summary
 
+> **Status: Historical (superseded).** This summary reflects an earlier package taxonomy (`packages/core/*`, `packages/validation/*`, `packages/adapters/*`, etc.). For current structure use `AGENTS.md` and `architecture/domain-mapping.md`.
+
 ## Recommendation
 
 The AI TOOLKIT monorepo already has strong foundations: domain-based packaging, provider abstraction, runtime contracts, capability-aware design, MCP coverage, framework adapters, and governance via ADRs. The next step is not to add more packages; it is to turn the current structure into a clear platform architecture with explicit layers, contracts, and enforceable dependency rules.
@@ -195,7 +197,7 @@ The architecture work is done when the repository has:
 | Document                                       | Purpose                                                  | Read when                                       |
 | ---------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------- |
 | `architecture/ARCHITECTURE_REFINEMENT_PLAN.md` | Detailed layer definitions, phases 0-5, success criteria | Planning implementation work                    |
-| `architecture/IMPLEMENTATION_CHECKLIST.md`     | Phase-by-phase checklist with checkboxes and owners      | Tracking execution                              |
+| (removed) implementation checklist              | Historical reference (file not present in repo)            | Use ADRs + current docs                         |
 | `architecture/domain-mapping.md`               | Canonical package-to-domain mapping                      | Looking up where a package belongs              |
 | `architecture/model-capabilities.md`           | Provider capability matrix                               | Checking which providers support which features |
 | `architecture/provider-abstraction.md`         | Provider pattern and model types                         | Understanding provider implementation contract  |

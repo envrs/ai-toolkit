@@ -1,5 +1,7 @@
 # AI Gateway Project Structure
 
+> **Status: Historical / proposal notes (superseded).** This document contains outdated/proposed paths. For the canonical current structure use `AGENTS.md` and `architecture/domain-mapping.md`.
+
 This document outlines the current project structure and the proposed improvements for better organization and developer experience.
 
 ## Current Structure

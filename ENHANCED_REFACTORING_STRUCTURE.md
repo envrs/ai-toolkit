@@ -1,8 +1,10 @@
 # Enhanced Refactoring Structure
 
-**Status**: Active Refactoring Plan  
+**Status**: Historical / superseded (planning snapshot)  
 **Created**: September 23, 2026  
 **Version**: 2.0 (400% Platform Architecture)
+
+> **Current-state note (2026):** This document is retained for context. It contains superseded proposals (including `apps/` restructuring) and stale "not implemented / planned" statements. For the canonical current structure and rules, use `AGENTS.md`, `architecture/domain-mapping.md`, `architecture/DEPENDENCY_RULES.md`, `architecture/FUTURE_DOMAINS.md`, and ADRs. `apps/` has been removed from this repository.
 
 ---
 
@@ -10,7 +12,7 @@
 
 This document provides an enhanced refactoring structure for the AI Toolkit monorepo, addressing the gap between documented architecture and actual implementation while establishing a roadmap for transforming AI Toolkit from an AI SDK alternative into a **complete AI application and agent engineering platform**.
 
-The project has successfully migrated to a domain-based package structure, but documentation and workspace configuration need alignment to reflect the current state and the expanded 400% platform vision.
+The project has migrated to a domain-based package structure. This snapshot captured alignment work and platform-expansion planning at the time; some items below are now completed or superseded (notably `apps/` removal).
 
 ### Vision Statement
 
@@ -454,12 +456,12 @@ The architecture documents reference the old package structure, while the actual
 - Misleading dependency rule enforcement
 - Confusion for new contributors
 
-### Issue 2: Workspace Configuration Prematurely Includes Future Domains
+### Issue 2: Workspace Configuration Prematurely Includes Future Domains (Historical)
 
 **Severity**: Medium  
 **Impact**: Workspace validation errors, unclear roadmap
 
-The workspace configuration includes 10 domains that don't exist yet:
+At the time of this snapshot, workspace configuration included 10 domains that did not exist yet:
 
 - `packages/agents/*` (NEW - Agent Platform)
 - `packages/workflow/*` (NEW - Orchestration)
@@ -472,35 +474,27 @@ The workspace configuration includes 10 domains that don't exist yet:
 - `packages/retrieval/*` (NEW - Retrieval Layer)
 - `packages/tools/*` (NEW - Tool Platform)
 
-These are now **strategic domains** for the 400% platform vision and should be:
+These domains were later implemented under `packages/*` (see `architecture/FUTURE_DOMAINS.md` and the current workspace). This issue is retained as historical context.
 
-- Kept in workspace configuration with clear implementation plans
-- Documented with phased implementation roadmap
-- Prioritized based on platform value
-
-### Issue 3: Apps Restructuring In Progress
+### Issue 3: Apps Restructuring (Superseded)
 
 **Severity**: Medium  
 **Impact**: Deployment complexity, dependency management
 
-The `apps/` directory restructuring (docs/www/studio → single `@ai-toolkit/apps` package) is planned but not yet executed. The current state has:
+This section is superseded. The `apps/` workspace was removed from the repository; there is no active in-repo docs/www/studio app restructuring plan.
 
-- Three separate Next.js applications with different stacks
-- Conflicting dependency versions (Next 15 vs 16, React 18 vs 19, Tailwind v3 vs v4)
-- Duplicated domain logic across apps
-
-### Issue 4: Platform Architecture Not Implemented
+### Issue 4: Platform Architecture (Historical / superseded app plan)
 
 **Severity**: Medium  
 **Impact**: Data duplication, inconsistent catalog data
 
-The platform architecture plan (`apps/PLATFORM-ARCHITECTURE-PLAN.md`) proposes:
+The former app-platform plan (deleted with `apps/`) proposed:
 
 - Single `@ai-toolkit/platform` package for registry and domain model
 - Unified API boundary for catalog data
 - Elimination of app-local catalog types
 
-This is planned but not yet implemented, leading to:
+This app-specific plan is no longer active in this repository. Historical concerns recorded by the plan included:
 
 - Duplicated provider/model parsing logic across apps
 - No single source of truth for catalog data
@@ -628,18 +622,19 @@ There is no documented implementation plan for the 10 new domains. This leads to
 
 ---
 
-### Phase 2: Apps Restructuring Execution (Month 1-2)
+### Phase 2: Apps Restructuring Execution (Superseded)
 
-**Goal**: Execute the plan in `apps/RESTRUCTURE-PLAN.md` to consolidate docs/www/studio.
+**Goal (historical):** Consolidate docs/www/studio into a single in-repo apps workspace.  
+**Status:** Superseded — `apps/` was removed from the repository and the referenced plan files were deleted.
 
-**Key Steps** (from existing plan):
+**Key Steps (historical, app-specific):**
 
-1. **Phase 0**: Create single `apps/package.json` with unified dependencies
-2. **Phase 1**: Rewire workspace configuration
-3. **Phase 2**: Implement build orchestration scripts
-4. **Phase 3**: Update Vercel deployment configurations
-5. **Phase 4**: Migrate www/studio to Next 16/React 19/Tailwind v4
-6. **Phase 5**: Cleanup and validation
+1. (Historical) Create single `apps/package.json` with unified dependencies
+2. (Historical) Rewire workspace configuration
+3. (Historical) Implement build orchestration scripts
+4. (Historical) Update Vercel deployment configurations
+5. (Historical) Migrate www/studio to Next 16/React 19/Tailwind v4
+6. (Historical) Cleanup and validation
 
 **Enhancements to existing plan**:
 
@@ -663,11 +658,12 @@ There is no documented implementation plan for the 10 new domains. This leads to
 
 ---
 
-### Phase 3: Platform Architecture Implementation (Month 2-3)
+### Phase 3: Platform Architecture Implementation (Historical / partially superseded)
 
-**Goal**: Execute the plan in `apps/PLATFORM-ARCHITECTURE-PLAN.md` to create unified platform layer.
+**Goal (historical):** Create a unified platform layer for in-repo apps.  
+**Status:** App-specific portions are superseded because `apps/` was removed. Platform/package-domain work should be tracked via current architecture docs/ADRs.
 
-**Key Steps** (from existing plan):
+**Key Steps (historical, app-specific):**
 
 1. **P0**: Contract and inventory
 
@@ -1115,12 +1111,12 @@ The enhanced refactoring is complete when:
 4. ✅ Dependency rules are defined for all 10 new domains
 5. ✅ Architecture validation passes for current structure
 
-### Platform Stabilization (Phases 2-3)
+### Platform Stabilization (Historical)
 
-6. ✅ Apps are consolidated into single package with unified Next 16/React 19/Tailwind v4 stack
-7. ✅ Platform architecture is implemented with unified registry and API
-8. ✅ Single source of truth for catalog data across docs/www/studio
-9. ✅ Platform API is versioned and documented
+6. ⚪ Superseded: in-repo apps consolidation (`apps/` removed)
+7. ⚪ Historical: app-platform API plan (no in-repo app consumers)
+8. ⚪ Superseded: catalog unification across docs/www/studio (apps removed)
+9. ⚪ Historical: app-platform API versioning (if revisited, create new ADR/plan)
 
 ### 400% Platform Delivery (Phase 4)
 
@@ -1182,8 +1178,7 @@ The enhanced refactoring is complete when:
 | `AGENTS.md`                                 | Update repository structure section | Phase 1        |
 | `architecture/FUTURE_DOMAINS.md`            | Create new file with domain plans   | Phase 0        |
 | `pnpm-workspace.yaml`                       | Add status comments for new domains | Phase 0        |
-| `apps/package.json`                         | Create unified manifest             | Phase 2        |
-| `apps/scripts/*.mjs`                        | Create build scripts                | Phase 2        |
+| (removed) `apps/*`                          | Superseded by apps removal          | Historical     |
 | `packages/special/platform/`                | Implement registry and API          | Phase 3        |
 | `packages/ai/generation/`                   | Create new package                  | Phase 4 Wave 1 |
 | `packages/ai/multimodal/`                   | Create new package                  | Phase 4 Wave 1 |
