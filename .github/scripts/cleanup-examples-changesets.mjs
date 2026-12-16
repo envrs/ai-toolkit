@@ -6,21 +6,28 @@
  * Source: https://github.com/TooTallNate/nx.js/blob/main/.github/scripts/cleanup-examples.mjs
  */
 
-import { readFileSync, writeFileSync, unlinkSync, readdirSync, statSync } from 'node:fs';
-import { fileURLToPath } from 'url';
-import { join } from 'path';
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 function cleanup(app, url) {
   const appPath = join(fileURLToPath(url), app);
 
-  if (!statSync(appPath).isDirectory()) return;
+  if (!existsSync(appPath) || !statSync(appPath).isDirectory()) return;
 
   console.log('Cleaning up', appPath);
 
   const packageJsonPath = join(appPath, 'package.json');
   const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf8'));
   packageJson.version = '0.0.0';
-  writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2) + '\n');
+  writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
 
   try {
     const changelogPath = join(appPath, 'CHANGELOG.md');
@@ -48,5 +55,8 @@ for (const category of readdirSync(examplesDir)) {
 // next test server
 cleanup(
   '.',
-  new URL('../../packages/adapters/rsc/tests/e2e/next-server', import.meta.url),
+  new URL(
+    '../../packages/integrations/rsc/tests/e2e/next-server',
+    import.meta.url,
+  ),
 );

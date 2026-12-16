@@ -1,0 +1,22 @@
+{
+  "extends": "../../../tools/tsconfig/ts-library.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": [
+    "dist",
+    "scripts",
+    "build",
+    "node_modules",
+    "src/test/__testfixtures__",
+    "tsup.config.ts"
+  ],
+  "references": [
+    {
+      "path": "../../ai/core"
+    }
+  ]
+}

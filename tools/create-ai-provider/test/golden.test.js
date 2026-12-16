@@ -1,11 +1,11 @@
-import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { getArchetype, getAllArchetypes } from '../src/templates/index.js';
-import { buildContext, emitFiles } from '../src/create.js';
+import { describe, it } from 'node:test';
 import { parseArgs, validateArgs } from '../src/args.js';
+import { buildContext, emitFiles } from '../src/create.js';
+import { getAllArchetypes, getArchetype } from '../src/templates/index.js';
 
 function scaffold(archetype, extra = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'create-ai-provider-'));

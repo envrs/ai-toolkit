@@ -1,6 +1,6 @@
 import {
   InvalidPromptError,
-  LanguageModelV3Prompt,
+  type LanguageModelV3Prompt,
   UnsupportedFunctionalityError,
 } from '@ai-toolkit/provider';
 
@@ -42,6 +42,8 @@ export function convertToOpenAICompletionPrompt({
                 return part.text;
               }
             }
+
+            return undefined;
           })
           .filter(Boolean)
           .join('');
@@ -63,6 +65,8 @@ export function convertToOpenAICompletionPrompt({
                 });
               }
             }
+
+            return undefined;
           })
           .join('');
 

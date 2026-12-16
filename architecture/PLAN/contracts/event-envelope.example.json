@@ -1,0 +1,23 @@
+{
+  "event_id": "evt_01JEXAMPLE",
+  "event_type": "task.step.completed",
+  "schema_version": "1.0",
+  "occurred_at": "2026-12-16T12:00:00Z",
+  "tenant_id": "org_01JEXAMPLE",
+  "project_id": "proj_01JEXAMPLE",
+  "aggregate_type": "task",
+  "aggregate_id": "task_01JEXAMPLE",
+  "correlation_id": "task_01JEXAMPLE",
+  "causation_id": "evt_previous",
+  "trace_id": "0123456789abcdef0123456789abcdef",
+  "producer": {
+    "service": "workflow-worker",
+    "identity": "worker-pool-linux"
+  },
+  "payload": {
+    "step_id": "step_01JEXAMPLE",
+    "step_key": "run_unit_tests",
+    "status": "completed",
+    "artifact_ids": ["art_test_log"]
+  }
+}

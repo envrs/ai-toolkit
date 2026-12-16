@@ -38,7 +38,7 @@ We're always looking for suggestions to make our project better. If you have an 
 ## Improving Documentation
 
 Documentation is crucial for understanding and using our project effectively.
-You can find the content of our docs under `apps/docs/content/`.
+You can find the content of our docs under `content/`.
 
 To fix smaller typos, you can edit the code directly in GitHub or use Github.dev (press `.` in Github).
 

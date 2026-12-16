@@ -1,15 +1,17 @@
-import { createTestServer } from '@ai-toolkit/test-server/with-vitest';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createTestServer } from '@ai-toolkit/test-server/with-vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createOpenAI } from '../openai-provider';
 import { OpenAITranscriptionModel } from './openai-transcription-model';
-import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../version', () => ({
   VERSION: '0.0.0-test',
 }));
 
-const audioData = await readFile(path.join(__dirname, 'transcription-test.mp3'));
+const audioData = await readFile(
+  path.join(__dirname, 'transcription-test.mp3'),
+);
 const provider = createOpenAI({ apiKey: 'test-api-key' });
 const model = provider.transcription('whisper-1');
 
@@ -17,8 +19,18 @@ const server = createTestServer({
   'https://api.openai.com/v1/audio/transcriptions': {},
 });
 
+async function getMultipartRequestBody() {
+  const multipart = await server.calls[0].requestBodyMultipart;
+  if (multipart == null) {
+    throw new Error('Expected a multipart request body');
+  }
+  return multipart;
+}
+
 describe('doGenerate', () => {
-  function prepareJsonResponse({ headers }: { headers?: Record<string, string> } = {}) {
+  function prepareJsonResponse({
+    headers,
+  }: { headers?: Record<string, string> } = {}) {
     server.urls['https://api.openai.com/v1/audio/transcriptions'].response = {
       type: 'json-value',
       headers,
@@ -77,7 +89,7 @@ describe('doGenerate', () => {
       mediaType: 'audio/wav',
     });
 
-    expect(await server.calls[0].requestBodyMultipart).toMatchObject({
+    expect(await getMultipartRequestBody()).toMatchObject({
       model: 'whisper-1',
     });
   });
@@ -113,7 +125,9 @@ describe('doGenerate', () => {
       'openai-project': 'test-project',
     });
 
-    expect(server.calls[0].requestUserAgent).toContain(`ai-toolkit/openai/0.0.0-test`);
+    expect(server.calls[0].requestUserAgent).toContain(
+      `ai-toolkit/openai/0.0.0-test`,
+    );
   });
 
   it('should extract the transcription text', async () => {
@@ -196,19 +210,18 @@ describe('doGenerate', () => {
       },
     });
 
-    expect(await server.calls[0].requestBodyMultipart).toMatchInlineSnapshot(`
-      {
-        "file": File {
-          Symbol(kHandle): Blob {},
-          Symbol(kLength): 40169,
-          Symbol(kType): "audio/wav",
-        },
-        "model": "whisper-1",
-        "response_format": "verbose_json",
-        "temperature": "0",
-        "timestamp_granularities[]": "word",
-      }
-    `);
+    const multipart = await getMultipartRequestBody();
+
+    expect(multipart).toMatchObject({
+      model: 'whisper-1',
+      response_format: 'verbose_json',
+      temperature: '0',
+      'timestamp_granularities[]': 'word',
+    });
+    expect(multipart.file).toBeInstanceOf(File);
+    expect(multipart.file.type).toBe('audio/wav');
+    expect(multipart.file.name).toBe('audio.wav');
+    expect(multipart.file.size).toBe(40169);
   });
 
   it('should not set pass response_format to "verbose_json" when model is "gpt-4o-transcribe"', async () => {
@@ -225,19 +238,18 @@ describe('doGenerate', () => {
       },
     });
 
-    expect(await server.calls[0].requestBodyMultipart).toMatchInlineSnapshot(`
-      {
-        "file": File {
-          Symbol(kHandle): Blob {},
-          Symbol(kLength): 40169,
-          Symbol(kType): "audio/wav",
-        },
-        "model": "gpt-4o-transcribe",
-        "response_format": "json",
-        "temperature": "0",
-        "timestamp_granularities[]": "word",
-      }
-    `);
+    const multipart = await getMultipartRequestBody();
+
+    expect(multipart).toMatchObject({
+      model: 'gpt-4o-transcribe',
+      response_format: 'json',
+      temperature: '0',
+      'timestamp_granularities[]': 'word',
+    });
+    expect(multipart.file).toBeInstanceOf(File);
+    expect(multipart.file.type).toBe('audio/wav');
+    expect(multipart.file.name).toBe('audio.wav');
+    expect(multipart.file.size).toBe(40169);
   });
 
   it('should pass timestamp_granularities when specified', async () => {
@@ -253,19 +265,18 @@ describe('doGenerate', () => {
       },
     });
 
-    expect(await server.calls[0].requestBodyMultipart).toMatchInlineSnapshot(`
-      {
-        "file": File {
-          Symbol(kHandle): Blob {},
-          Symbol(kLength): 40169,
-          Symbol(kType): "audio/wav",
-        },
-        "model": "whisper-1",
-        "response_format": "verbose_json",
-        "temperature": "0",
-        "timestamp_granularities[]": "segment",
-      }
-    `);
+    const multipart = await getMultipartRequestBody();
+
+    expect(multipart).toMatchObject({
+      model: 'whisper-1',
+      response_format: 'verbose_json',
+      temperature: '0',
+      'timestamp_granularities[]': 'segment',
+    });
+    expect(multipart.file).toBeInstanceOf(File);
+    expect(multipart.file.type).toBe('audio/wav');
+    expect(multipart.file.name).toBe('audio.wav');
+    expect(multipart.file.size).toBe(40169);
   });
 
   it('should work when no words, language, or duration are returned', async () => {
@@ -304,7 +315,7 @@ describe('doGenerate', () => {
             "text": "Hello from the Vercel AI TOOLKIT!",
           },
           "headers": {
-            "content-length": "85",
+            "content-length": "89",
             "content-type": "application/json",
           },
           "modelId": "whisper-1",

@@ -1,9 +1,9 @@
 import {
+  baseTsconfigReferences,
   buildPackageJson,
   buildTsconfig,
-  baseTsconfigReferences,
-  TSUP_CONFIG,
   TSCONFIG_BUILD,
+  TSUP_CONFIG,
   TURBO_JSON,
   VERSION_TS,
   vitestConfig,
@@ -224,7 +224,7 @@ Set the \`${envPrefix}_API_KEY\` environment variable.
 
 \`\`\`ts
 import { create${pascalName} } from '@ai-toolkit/${name}';
-import { generateText } from 'ai-toolkit';
+import { generateText } from '@ai-toolkit/ai';
 
 const ${camelName} = create${pascalName}();
 

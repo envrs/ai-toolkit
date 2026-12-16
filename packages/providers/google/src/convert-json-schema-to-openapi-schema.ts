@@ -1,4 +1,4 @@
-import { JSONSchema7Definition } from '@ai-toolkit/provider';
+import type { JSONSchema7Definition } from '@ai-toolkit/provider';
 
 /**
  * Converts JSON Schema 7 to OpenAPI Schema 3.0
@@ -95,33 +95,48 @@ export function convertJSONSchemaToOpenAPISchema(
   }
 
   if (allOf) {
-    result.allOf = allOf.map(item => convertJSONSchemaToOpenAPISchema(item, false));
+    result.allOf = allOf.map(item =>
+      convertJSONSchemaToOpenAPISchema(item, false),
+    );
   }
   if (anyOf) {
     // Handle cases where anyOf includes a null type
-    if (anyOf.some(schema => typeof schema === 'object' && schema?.type === 'null')) {
+    if (
+      anyOf.some(
+        schema => typeof schema === 'object' && schema?.type === 'null',
+      )
+    ) {
       const nonNullSchemas = anyOf.filter(
         schema => !(typeof schema === 'object' && schema?.type === 'null'),
       );
 
       if (nonNullSchemas.length === 1) {
         // If there's only one non-null schema, convert it and make it nullable
-        const converted = convertJSONSchemaToOpenAPISchema(nonNullSchemas[0], false);
+        const converted = convertJSONSchemaToOpenAPISchema(
+          nonNullSchemas[0],
+          false,
+        );
         if (typeof converted === 'object') {
           result.nullable = true;
           Object.assign(result, converted);
         }
       } else {
         // If there are multiple non-null schemas, keep them in anyOf
-        result.anyOf = nonNullSchemas.map(item => convertJSONSchemaToOpenAPISchema(item, false));
+        result.anyOf = nonNullSchemas.map(item =>
+          convertJSONSchemaToOpenAPISchema(item, false),
+        );
         result.nullable = true;
       }
     } else {
-      result.anyOf = anyOf.map(item => convertJSONSchemaToOpenAPISchema(item, false));
+      result.anyOf = anyOf.map(item =>
+        convertJSONSchemaToOpenAPISchema(item, false),
+      );
     }
   }
   if (oneOf) {
-    result.oneOf = oneOf.map(item => convertJSONSchemaToOpenAPISchema(item, false));
+    result.oneOf = oneOf.map(item =>
+      convertJSONSchemaToOpenAPISchema(item, false),
+    );
   }
 
   if (minLength !== undefined) {
@@ -136,7 +151,8 @@ function isEmptyObjectSchema(jsonSchema: JSONSchema7Definition): boolean {
     jsonSchema != null &&
     typeof jsonSchema === 'object' &&
     jsonSchema.type === 'object' &&
-    (jsonSchema.properties == null || Object.keys(jsonSchema.properties).length === 0) &&
+    (jsonSchema.properties == null ||
+      Object.keys(jsonSchema.properties).length === 0) &&
     !jsonSchema.additionalProperties
   );
 }

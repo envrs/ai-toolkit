@@ -8,10 +8,10 @@
  * to a log file; the summary is printed to stdout and stored as report.json.
  */
 
-import { execSync } from 'child_process';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -23,7 +23,10 @@ const COMMANDS = [
   ['health-check', 'pnpm health-check'],
   ['validate-structure', 'pnpm validate-structure'],
   ['types:check', 'pnpm types:check'],
-  ['build:runtime', 'pnpm build --filter=@ai-toolkit/runtime --filter=@ai-toolkit/capabilities'],
+  [
+    'build:runtime',
+    'pnpm build --filter=@ai-toolkit/runtime --filter=@ai-toolkit/capabilities',
+  ],
   ['test:runtime', 'pnpm test --filter=@ai-toolkit/runtime'],
 ];
 
@@ -46,7 +49,7 @@ function run(label, command) {
   } catch (error) {
     fs.writeFileSync(
       log,
-      String(error.stdout ?? '') + '\n' + String(error.stderr ?? error.message),
+      `${String(error.stdout ?? '')}\n${String(error.stderr ?? error.message)}`,
     );
     results.push({
       label,
@@ -68,10 +71,16 @@ for (const [label, command] of COMMANDS) run(label, command);
 const failed = results.filter(r => r.status === 'failed').length;
 fs.writeFileSync(
   path.join(OUT_DIR, 'report.json'),
-  JSON.stringify({ generatedAt: new Date().toISOString(), summary: results }, null, 2),
+  JSON.stringify(
+    { generatedAt: new Date().toISOString(), summary: results },
+    null,
+    2,
+  ),
 );
 
-console.log(`\nBaseline: ${results.length - failed}/${results.length} checks passed`);
+console.log(
+  `\nBaseline: ${results.length - failed}/${results.length} checks passed`,
+);
 console.log(`Report written to ${path.relative(ROOT, OUT_DIR)}/report.json`);
 
 if (failed > 0) process.exit(1);

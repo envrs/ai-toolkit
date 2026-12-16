@@ -1,4 +1,4 @@
-const { builtinModules } = require('module');
+const { builtinModules } = require('node:module');
 
 // Bare specifiers that resolve to Node.js builtins (mirrors the
 // NODE_BUILTINS set in tools/scripts/validate-structure.mjs).
@@ -10,11 +10,6 @@ module.exports = {
   root: true,
   // This tells ESLint to load the config from the package `eslint-config-khulnasoft-ai`
   extends: ['khulnasoft-ai'],
-  settings: {
-    next: {
-      rootDir: ['apps/*/'],
-    },
-  },
   overrides: [
     {
       // Runtime-neutral packages (ADR-004, ADR-008): shipped source must not

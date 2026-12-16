@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "task_id": "task_01JEXAMPLE",
+  "project_id": "proj_01JEXAMPLE",
+  "repository": {
+    "repository_id": "repo_01JEXAMPLE",
+    "provider": "github",
+    "owner": "example-org",
+    "name": "example-service",
+    "base_sha": "0123456789abcdef0123456789abcdef01234567",
+    "target_branch": "main"
+  },
+  "objective": "Add request correlation IDs to inbound HTTP requests.",
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Every inbound request receives or validates a correlation ID.",
+      "verification": "integration_test"
+    },
+    {
+      "id": "AC-002",
+      "description": "The correlation ID is returned in the response header and included in structured logs.",
+      "verification": "integration_test"
+    },
+    {
+      "id": "AC-003",
+      "description": "Existing request behavior remains compatible.",
+      "verification": "regression_test"
+    }
+  ],
+  "constraints": {
+    "allowed_paths": ["src/http/**", "src/observability/**", "tests/**"],
+    "forbidden_paths": ["infra/production-secrets/**", "vendor/**"],
+    "max_cost_micros": 5000000,
+    "deadline_seconds": 1800,
+    "max_parallel_steps": 3,
+    "network_policy": "deny_by_default"
+  },
+  "required_capabilities": [
+    "repo.read",
+    "repo.patch.propose",
+    "workspace.process.run",
+    "test.run"
+  ],
+  "approval_policy": {
+    "mode": "manual",
+    "publication_requires_approval": true
+  }
+}

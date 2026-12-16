@@ -1,4 +1,4 @@
-import { DownloadError, type FetchFunction } from '@ai-toolkit/provider-utils';
+import type { FetchFunction } from '@ai-toolkit/provider-utils';
 import { createTestServer } from '@ai-toolkit/test-server/with-vitest';
 import { describe, expect, it } from 'vitest';
 import { ByteDanceVideoModel } from './bytedance-video-model';

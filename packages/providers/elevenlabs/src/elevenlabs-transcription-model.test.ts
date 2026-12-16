@@ -1,9 +1,9 @@
-import { createTestServer } from '@ai-toolkit/test-server/with-vitest';
-import { ElevenLabsTranscriptionModel } from './elevenlabs-transcription-model';
-import { createElevenLabs } from './elevenlabs-provider';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { describe, it, expect, vi } from 'vitest';
+import { createTestServer } from '@ai-toolkit/test-server/with-vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { createElevenLabs } from './elevenlabs-provider';
+import { ElevenLabsTranscriptionModel } from './elevenlabs-transcription-model';
 
 vi.mock('./version', () => ({
   VERSION: '0.0.0-test',
@@ -17,8 +17,18 @@ const server = createTestServer({
   'https://api.elevenlabs.io/v1/speech-to-text': {},
 });
 
+async function getMultipartRequestBody() {
+  const multipart = await server.calls[0].requestBodyMultipart;
+  if (multipart == null) {
+    throw new Error('Expected a multipart request body');
+  }
+  return multipart;
+}
+
 describe('doGenerate', () => {
-  function prepareJsonResponse({ headers }: { headers?: Record<string, string> } = {}) {
+  function prepareJsonResponse({
+    headers,
+  }: { headers?: Record<string, string> } = {}) {
     server.urls['https://api.elevenlabs.io/v1/speech-to-text'].response = {
       type: 'json-value',
       headers,
@@ -91,7 +101,7 @@ describe('doGenerate', () => {
       mediaType: 'audio/wav',
     });
 
-    expect(await server.calls[0].requestBodyMultipart).toMatchObject({
+    expect(await getMultipartRequestBody()).toMatchObject({
       model_id: 'scribe_v1',
     });
   });
@@ -122,7 +132,9 @@ describe('doGenerate', () => {
       'custom-provider-header': 'provider-header-value',
       'custom-request-header': 'request-header-value',
     });
-    expect(server.calls[0].requestUserAgent).toContain(`ai-toolkit/elevenlabs/0.0.0-test`);
+    expect(server.calls[0].requestUserAgent).toContain(
+      `ai-toolkit/elevenlabs/0.0.0-test`,
+    );
   });
 
   it('should extract the transcription text', async () => {
@@ -363,21 +375,21 @@ describe('doGenerate', () => {
       },
     });
 
-    expect(await server.calls[0].requestBodyMultipart).toMatchInlineSnapshot(`
-      {
-        "diarize": "true",
-        "file": File {
-          Symbol(kHandle): Blob {},
-          Symbol(kLength): 40169,
-          Symbol(kType): "audio/wav",
-        },
-        "file_format": "pcm_s16le_16",
-        "language_code": "en",
-        "model_id": "scribe_v1",
-        "num_speakers": "2",
-        "tag_audio_events": "false",
-        "timestamps_granularity": "character",
-      }
-    `);
+    const multipart = await getMultipartRequestBody();
+
+    expect(multipart).toMatchObject({
+      diarize: 'true',
+      file_format: 'pcm_s16le_16',
+      language_code: 'en',
+      model_id: 'scribe_v1',
+      num_speakers: '2',
+      tag_audio_events: 'false',
+      timestamps_granularity: 'character',
+    });
+
+    expect(multipart.file).toBeInstanceOf(File);
+    expect(multipart.file.type).toBe('audio/wav');
+    expect(multipart.file.name).toBe('audio.wav');
+    expect(multipart.file.size).toBe(40169);
   });
 });

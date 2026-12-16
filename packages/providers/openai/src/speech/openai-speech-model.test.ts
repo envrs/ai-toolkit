@@ -1,7 +1,7 @@
 import { createTestServer } from '@ai-toolkit/test-server/with-vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createOpenAI } from '../openai-provider';
 import { OpenAISpeechModel } from './openai-speech-model';
-import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../version', () => ({
   VERSION: '0.0.0-test',
@@ -75,7 +75,9 @@ describe('doGenerate', () => {
       'openai-project': 'test-project',
     });
 
-    expect(server.calls[0].requestUserAgent).toContain(`ai-toolkit/openai/0.0.0-test`);
+    expect(server.calls[0].requestUserAgent).toContain(
+      `ai-toolkit/openai/0.0.0-test`,
+    );
   });
 
   it('should pass options', async () => {

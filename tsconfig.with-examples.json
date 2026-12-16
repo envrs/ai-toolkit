@@ -7,61 +7,70 @@
       "path": "./"
     },
     {
-      "path": "examples/ai-functions"
+      "path": "examples/01-foundations/ai-functions"
     },
     {
-      "path": "examples/angular"
+      "path": "examples/01-foundations/express"
     },
     {
-      "path": "examples/express"
+      "path": "examples/01-foundations/fastify"
     },
     {
-      "path": "examples/fastify"
+      "path": "examples/01-foundations/hono"
     },
     {
-      "path": "examples/hono"
+      "path": "examples/01-foundations/node-http-server"
     },
     {
-      "path": "examples/mcp"
+      "path": "examples/02-framework-integration/angular"
     },
     {
-      "path": "examples/nest"
+      "path": "examples/02-framework-integration/nest"
     },
     {
-      "path": "examples/next"
+      "path": "examples/02-framework-integration/next"
     },
     {
-      "path": "examples/next-fastapi"
+      "path": "examples/02-framework-integration/next-agent"
     },
     {
-      "path": "examples/next-google-vertex"
+      "path": "examples/02-framework-integration/next-fastapi"
     },
     {
-      "path": "examples/next-langchain"
+      "path": "examples/02-framework-integration/next-langchain"
     },
     {
-      "path": "examples/next-openai"
+      "path": "examples/02-framework-integration/next-openai"
     },
     {
-      "path": "examples/next-openai-kasada-bot-protection"
+      "path": "examples/02-framework-integration/next-openai-pages"
     },
     {
-      "path": "examples/next-openai-pages"
+      "path": "examples/02-framework-integration/nuxt-openai"
     },
     {
-      "path": "examples/next-openai-telemetry-sentry"
+      "path": "examples/03-integrations/mcp"
     },
     {
-      "path": "examples/next-openai-telemetry"
+      "path": "examples/03-integrations/next-google-vertex"
     },
     {
-      "path": "examples/next-openai-upstash-rate-limits"
+      "path": "examples/03-integrations/next-openai-kasada-bot-protection"
     },
     {
-      "path": "examples/node-http-server"
+      "path": "examples/03-integrations/next-openai-telemetry"
     },
     {
-      "path": "examples/nuxt-openai"
+      "path": "examples/03-integrations/next-openai-telemetry-sentry"
+    },
+    {
+      "path": "examples/03-integrations/next-openai-upstash-rate-limits"
+    },
+    {
+      "path": "examples/04-tools/harness-profiles"
+    },
+    {
+      "path": "examples/04-tools/playground"
     }
   ],
   "include": []

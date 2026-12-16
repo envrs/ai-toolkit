@@ -4,24 +4,37 @@
  * Validates package boundaries and the staged domain migration.
  */
 
-import fs from 'fs';
-import path from 'path';
-import { builtinModules } from 'module';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import { builtinModules } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const PACKAGES = path.join(ROOT, 'packages');
-const EXPECTED_DOMAINS = [
-  'core',
+const CURRENT_DOMAINS = [
+  'foundation',
+  'ai',
+  'gateway',
   'providers',
-  'adapters',
+  'integrations',
   'ui',
   'mcp',
-  'special',
-  'validation',
-  'infrastructure',
+  'tooling',
+  'testing',
+  'agents',
+  'tools',
+  'workflow',
+  'memory',
+  'context',
+  'sandbox',
+  'retrieval',
+  'evals',
+  'observability',
+  'security',
 ];
+const FUTURE_DOMAINS = [];
+const EXPECTED_DOMAINS = [...CURRENT_DOMAINS, ...FUTURE_DOMAINS];
 const NODE_BUILTINS = new Set([
   ...builtinModules,
   ...builtinModules.map(name => `node:${name}`),
@@ -32,7 +45,7 @@ const PRUNE = new Set(['node_modules', 'dist', '.git', '.next', '.turbo']);
 // are excluded from the builtin scan.
 const TEST_PATH =
   /(\.test(-d)?\.tsx?$|[\\/]__tests__[\\/]|[\\/]test[\\/]|[\\/]__fixtures__[\\/]|[\\/]__snapshots__[\\/]|[\\/]scripts[\\/]|\.config\.(js|mjs|cjs|ts)$)/;
-const RUNTIME_NEUTRAL_DOMAINS = new Set(['core', 'validation']);
+const RUNTIME_NEUTRAL_DOMAINS = new Set(['foundation', 'ai']);
 // Packages that are ESM-only by design (tsup `format: ['esm']` /
 // svelte-package output): no correct `require` target exists, so the
 // ADR-006 `require` condition is waived with a standing warning.
@@ -60,6 +73,7 @@ function readWorkspaceGlobs() {
     if (trimmed.startsWith('- ')) {
       const glob = trimmed
         .slice(2)
+        .replace(/\s+#.*$/, '')
         .trim()
         .replace(/^['"]|['"]$/g, '');
       if (glob && !glob.startsWith('#')) globs.push(glob);
@@ -69,11 +83,12 @@ function readWorkspaceGlobs() {
 }
 
 function globToRegex(glob) {
+  const doubleStarPlaceholder = '\u0000';
   const escaped = glob
     .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-    .replace(/\*\*/g, '\u0000')
+    .replace(/\*\*/g, doubleStarPlaceholder)
     .replace(/\*/g, '[^/]*')
-    .replace(/\u0000/g, '.*');
+    .replaceAll(doubleStarPlaceholder, '.*');
   return new RegExp(`^${escaped}$`);
 }
 
@@ -149,7 +164,6 @@ function collectPackageNames(root, category) {
   walk(root);
 }
 
-collectPackageNames(path.join(ROOT, 'apps'), 'apps');
 collectPackageNames(path.join(ROOT, 'examples'), 'examples');
 
 function readJson(file) {
@@ -189,12 +203,20 @@ function collectPackages(dir, domain) {
 
 for (const domain of EXPECTED_DOMAINS) {
   const domainDir = path.join(PACKAGES, domain);
-  if (!fs.existsSync(domainDir))
-    reportError(`Missing domain directory: packages/${domain}`);
-  else if (!fs.statSync(domainDir).isDirectory())
+  if (!fs.existsSync(domainDir)) {
+    // Future domains are not yet implemented - warn instead of error
+    if (FUTURE_DOMAINS.includes(domain)) {
+      reportWarning(
+        `Future domain not yet implemented: packages/${domain} (see architecture/FUTURE_DOMAINS.md)`,
+      );
+    } else {
+      reportError(`Missing domain directory: packages/${domain}`);
+    }
+  } else if (!fs.statSync(domainDir).isDirectory()) {
     reportError(`Expected directory but found file: packages/${domain}`);
-  else if (!fs.existsSync(path.join(domainDir, 'README.md')))
+  } else if (!fs.existsSync(path.join(domainDir, 'README.md'))) {
     reportWarning(`Missing README.md in packages/${domain}`);
+  }
   collectPackages(domainDir, domain);
 }
 
@@ -231,7 +253,7 @@ for (const pkg of packages) {
     );
   else if (names.has(pkg.manifest.name))
     reportError(
-      `Duplicate package name \"${pkg.manifest.name}\": ${path.relative(ROOT, names.get(pkg.manifest.name))} and ${path.relative(ROOT, pkg.manifestPath)}`,
+      `Duplicate package name "${pkg.manifest.name}": ${path.relative(ROOT, names.get(pkg.manifest.name))} and ${path.relative(ROOT, pkg.manifestPath)}`,
     );
   else names.set(pkg.manifest.name, pkg.manifestPath);
 
@@ -274,12 +296,12 @@ for (const pkg of packages) {
     for (const dependency of Object.keys(dependencies)) {
       if (NODE_BUILTINS.has(dependency))
         reportError(
-          `Runtime-neutral package depends on Node builtin \"${dependency}\": ${path.relative(ROOT, pkg.manifestPath)}`,
+          `Runtime-neutral package depends on Node builtin "${dependency}": ${path.relative(ROOT, pkg.manifestPath)}`,
         );
     }
     for (const builtin of scanNodeImports(pkg.dir)) {
       reportError(
-        `Runtime-neutral package imports Node builtin \"${builtin}\": ${path.relative(ROOT, pkg.dir)}`,
+        `Runtime-neutral package imports Node builtin "${builtin}": ${path.relative(ROOT, pkg.dir)}`,
       );
     }
   }
@@ -320,18 +342,9 @@ for (const config of configs)
   if (!fs.existsSync(path.join(ROOT, config)))
     reportError(`Missing root config: ${config}`);
 
-// Docs are mirrored: root content/ is canonical (shipped by package prepack
-// scripts) and apps/docs/content/ is the derived Geistdocs site tree
-// (commit ebc7561). The site tree applies a mechanical migration:
-// numeric `NN-` prefixes stripped from every path segment, the leading H1
-// title dropped (title renders from frontmatter), code-fence metadata
-// rewritten (`filename=` -> `title=`, `highlight=".."` -> `{..}`,
-// `env` -> `dotenv`), plus site-only nav files (`**/meta.json`) and the
-// site-only `docs/elements/` section. Workflow: edit content/, then mirror
-// + transform into apps/docs/content. This check enforces (1) coverage: every
-// canonical page has a site counterpart, and (2) freshness: counterparts
-// match after normalizing the mechanical transform, so genuine editorial
-// drift in either tree surfaces as an error.
+// Docs mirror check: root content/ is canonical. If a derived docs site tree
+// exists at apps/docs/content/, enforce coverage + freshness after normalizing
+// the mechanical transform. If the site tree is absent (removed), skip.
 function stripNumericPrefix(rel) {
   return rel
     .split('/')
@@ -417,46 +430,52 @@ function collectFiles(dir, base = dir, out = new Map()) {
   return out;
 }
 
+const SITE_CONTENT_DIR = path.join(ROOT, 'apps/docs/content');
 const contentFiles = collectFiles(path.join(ROOT, 'content'));
-const siteContentFiles = collectFiles(path.join(ROOT, 'apps/docs/content'));
-// Map canonical path -> site path via numeric-prefix stripping.
-const siteByStripped = new Map();
-for (const rel of siteContentFiles.keys()) siteByStripped.set(rel, rel);
-const contentToSite = new Map();
-for (const rel of contentFiles.keys())
-  contentToSite.set(rel, stripNumericPrefix(rel));
-for (const [rel, siteRel] of contentToSite) {
-  if (!siteContentFiles.has(siteRel)) {
-    if (path.basename(rel) === 'index.mdx')
-      reportWarning(
-        `Docs index page has no site counterpart (nav uses meta.json): ${rel}`,
-      );
-    else
+const siteContentFiles = collectFiles(SITE_CONTENT_DIR);
+// If a derived docs site mirror exists, enforce coverage/freshness; otherwise skip.
+if (!fs.existsSync(SITE_CONTENT_DIR)) {
+  // No derived docs site mirror present; content/ is the sole source.
+} else {
+  // Map canonical path -> site path via numeric-prefix stripping.
+  const siteByStripped = new Map();
+  for (const rel of siteContentFiles.keys()) siteByStripped.set(rel, rel);
+  const contentToSite = new Map();
+  for (const rel of contentFiles.keys())
+    contentToSite.set(rel, stripNumericPrefix(rel));
+  for (const [rel, siteRel] of contentToSite) {
+    if (!siteContentFiles.has(siteRel)) {
+      if (path.basename(rel) === 'index.mdx')
+        reportWarning(
+          `Docs index page has no site counterpart (nav uses meta.json): ${rel}`,
+        );
+      else
+        reportError(
+          `Docs page missing in apps/docs/content: ${rel} (expected ${siteRel})`,
+        );
+    } else if (
+      normalizeDocsContent(contentFiles.get(rel).toString('utf8')) !==
+      normalizeDocsContent(siteContentFiles.get(siteRel).toString('utf8'))
+    ) {
       reportError(
-        `Docs page missing in apps/docs/content: ${rel} (expected ${siteRel})`,
+        `Docs mirror content drift (beyond site transform): ${rel} <-> ${siteRel}`,
       );
-  } else if (
-    normalizeDocsContent(contentFiles.get(rel).toString('utf8')) !==
-    normalizeDocsContent(siteContentFiles.get(siteRel).toString('utf8'))
-  ) {
-    reportError(
-      `Docs mirror content drift (beyond site transform): ${rel} <-> ${siteRel}`,
-    );
-  }
-}
-for (const rel of siteContentFiles.keys()) {
-  if (isSiteOnlyFile(rel)) continue;
-  let covered = false;
-  for (const siteRel of contentToSite.values()) {
-    if (siteRel === rel) {
-      covered = true;
-      break;
     }
   }
-  if (!covered)
-    reportError(
-      `File only in apps/docs/content, missing in canonical content/: ${rel}`,
-    );
+  for (const rel of siteContentFiles.keys()) {
+    if (isSiteOnlyFile(rel)) continue;
+    let covered = false;
+    for (const siteRel of contentToSite.values()) {
+      if (siteRel === rel) {
+        covered = true;
+        break;
+      }
+    }
+    if (!covered)
+      reportError(
+        `File only in apps/docs/content, missing in canonical content/: ${rel}`,
+      );
+  }
 }
 
 // Example metadata (ADR-009): every examples/<category>/<name>/ dir carries an
@@ -557,7 +576,7 @@ if (fs.existsSync(codeownersPath) && fs.statSync(codeownersPath).isFile()) {
     new RegExp(
       `^${pattern
         .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-        .replace(/\*(\*?)/g, (match, double) => (double ? '.*' : '[^/]*'))
+        .replace(/\*(\*?)/g, (_match, double) => (double ? '.*' : '[^/]*'))
         .replace(/\?/g, '.')}/?$`,
     );
 
@@ -580,11 +599,15 @@ console.log(
 
 if (errors.length) {
   console.log('Errors:');
-  errors.forEach(message => console.log(`  - ${message}`));
+  errors.forEach(message => {
+    console.log(`  - ${message}`);
+  });
 }
 if (warnings.length) {
   console.log('Warnings:');
-  warnings.forEach(message => console.log(`  - ${message}`));
+  warnings.forEach(message => {
+    console.log(`  - ${message}`);
+  });
 }
 if (!errors.length && !warnings.length)
   console.log('All structure checks passed.');

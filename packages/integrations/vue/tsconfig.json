@@ -1,0 +1,21 @@
+{
+  "extends": "./node_modules/@khulnasoft/ai-tsconfig/ts-library.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["@testing-library/jest-dom"]
+  },
+  "exclude": ["dist", "build", "node_modules", "tsup.config.ts"],
+  "references": [
+    {
+      "path": "../../ai/core"
+    },
+    {
+      "path": "../../foundation/utils"
+    },
+    {
+      "path": "../../testing/test-server"
+    }
+  ]
+}

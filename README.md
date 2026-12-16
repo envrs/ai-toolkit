@@ -1,1 +1,1 @@
-packages/core/ai/README.md
+packages/ai/core/README.md

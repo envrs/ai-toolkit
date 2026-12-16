@@ -1,19 +1,19 @@
-import { RerankingModelV3 } from '@ai-toolkit/provider';
+import type { RerankingModelV3 } from '@ai-toolkit/provider';
 import {
   combineHeaders,
   createJsonErrorResponseHandler,
   createJsonResponseHandler,
-  FetchFunction,
+  type FetchFunction,
   parseProviderOptions,
   postJsonToApi,
 } from '@ai-toolkit/provider-utils';
 import {
+  type TogetherAIRerankingInput,
   togetheraiErrorSchema,
-  TogetherAIRerankingInput,
   togetheraiRerankingResponseSchema,
 } from './togetherai-reranking-api';
 import {
-  TogetherAIRerankingModelId,
+  type TogetherAIRerankingModelId,
   togetheraiRerankingOptionsSchema,
 } from './togetherai-reranking-options';
 
@@ -30,7 +30,10 @@ export class TogetherAIRerankingModel implements RerankingModelV3 {
 
   private readonly config: TogetherAIRerankingConfig;
 
-  constructor(modelId: TogetherAIRerankingModelId, config: TogetherAIRerankingConfig) {
+  constructor(
+    modelId: TogetherAIRerankingModelId,
+    config: TogetherAIRerankingConfig,
+  ) {
     this.modelId = modelId;
     this.config = config;
   }
@@ -75,7 +78,9 @@ export class TogetherAIRerankingModel implements RerankingModelV3 {
         errorSchema: togetheraiErrorSchema,
         errorToMessage: data => data.error.message,
       }),
-      successfulResponseHandler: createJsonResponseHandler(togetheraiRerankingResponseSchema),
+      successfulResponseHandler: createJsonResponseHandler(
+        togetheraiRerankingResponseSchema,
+      ),
       abortSignal,
       fetch: this.config.fetch,
     });

@@ -1,16 +1,18 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { generateAuthToken, _resetAuthInstance } from './google-vertex-auth-google-auth-library';
 import { GoogleAuth } from 'google-auth-library';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  _resetAuthInstance,
+  generateAuthToken,
+} from './google-vertex-auth-google-auth-library';
 
 vi.mock('google-auth-library', () => {
   return {
-    GoogleAuth: vi.fn().mockImplementation(() => {
-      return {
-        getClient: vi.fn().mockResolvedValue({
-          getAccessToken: vi.fn().mockResolvedValue({ token: 'mocked-token' }),
-        }),
-      };
-    }),
+    // must be constructible: the provider instantiates it with `new`
+    GoogleAuth: vi.fn().mockImplementation(() => ({
+      getClient: vi.fn().mockResolvedValue({
+        getAccessToken: vi.fn().mockResolvedValue({ token: 'mocked-token' }),
+      }),
+    })),
   };
 });
 

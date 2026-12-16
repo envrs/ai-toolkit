@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createACP } from './acp-harness';
 import { HarnessACPCapabilityUnsupportedError } from './acp-error';
+import { createACP } from './acp-harness';
 import { getSourceIdentity } from './acp-source';
 
 const base = {

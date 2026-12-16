@@ -7,23 +7,35 @@ A one-page cheat sheet for the AI Toolkit enterprise architecture.
 ## Directory Quick Map
 
 ```
-📦 packages/core/          Core SDK (generateText, streamText, generateObject)
-📦 packages/providers/     LLM providers (30+ integrations)
-📦 packages/adapters/      Framework support (React, Vue, Angular, Next.js)
-📦 packages/mcp/           Model Context Protocol
-📦 packages/special/       Gateway, internal tools
-📦 packages/validation/    Schema validation (Valibot, provider)
-📦 packages/infrastructure/ Testing utilities
+📦 packages/foundation/    Foundation layer (types, runtime, provider, capabilities)
+📦 packages/ai/           Core SDK (ai-toolkit: generateText, streamText, generateObject)
+📦 packages/ai/generation  Text generation primitives
+📦 packages/ai/multimodal  Vision, audio, image, video runtime
+📦 packages/ai/reasoning   Reasoning engine
+📦 packages/ai/structured  Structured output generation
+📦 packages/gateway/      Gateway and routing
+📦 packages/providers/     LLM providers (40+ integrations)
+📦 packages/integrations/ Framework support (React, Vue, Angular, Svelte, RSC, LangChain, LlamaIndex)
+📦 packages/mcp/          Model Context Protocol
+📦 packages/agents/       Agent platform (core, loop, planner, teams, delegation, skills, harness)
+📦 packages/tools/        Tool platform (core, registry, execution, approval, permissions, discovery)
+📦 packages/workflow/     Workflow engine (core, engine, durable, scheduler, events, queue)
+📦 packages/sandbox/      Sandbox runtime (core, execution, filesystem, network, isolation)
+📦 packages/retrieval/    Retrieval layer (core, embeddings, vector, reranking, indexing, rag)
+📦 packages/memory/       Memory system (core, short-term, long-term, semantic, episodic, storage)
+📦 packages/context/      Context management (core, window, compression, summarization, runtime, routing)
+📦 packages/evals/        Evaluation engine (core, datasets, scorers, experiments, benchmarks, regression)
+📦 packages/observability/ Observability (telemetry, tracing, metrics, logging, cost, replay)
+📦 packages/security/     Security layer (auth, rbac, policy, secrets, audit, isolation)
+📦 packages/tooling/      Developer tools (codemod, devtools, cli, codegen)
+📦 packages/ui/           UI components (elements, design, shadcn-ui, studio)
+📦 packages/testing/      Internal test utilities
 
 📚 examples/               Organized reference implementations (see registry.json)
   ├── 01-foundations/     Basic patterns (ai-functions, express, hono…)
   ├── 02-framework-integration/ React, Next.js, Angular, Nuxt, Nest
   ├── 03-integrations/    Provider & observability integrations
   └── 04-tools/           Developer tools and playgrounds
-
-📖 apps/                   Public-facing applications
-  ├── docs/               Main documentation
-  └── www/                Website
 
 🛠️  tools/                 Development tools & scripts
 ```
@@ -32,14 +44,14 @@ A one-page cheat sheet for the AI Toolkit enterprise architecture.
 
 ## Finding Code
 
-| Goal               | Command                                       |
-| ------------------ | --------------------------------------------- |
-| List all providers | `ls packages/providers/`                      |
-| List all adapters  | `ls packages/adapters/`                       |
-| Find React code    | `find packages/adapters/react -name "*.ts"`   |
-| Find OpenAI code   | `find packages/providers/openai -name "*.ts"` |
-| Find examples      | `find examples -type d -maxdepth 2`           |
-| Find who owns X    | `grep "path/to/X" CODEOWNERS`                 |
+| Goal                  | Command                                         |
+| --------------------- | ----------------------------------------------- |
+| List all providers    | `ls packages/providers/`                        |
+| List all integrations | `ls packages/integrations/`                     |
+| Find React code       | `find packages/integrations/react -name "*.ts"` |
+| Find OpenAI code      | `find packages/providers/openai -name "*.ts"`   |
+| Find examples         | `find examples -type d -maxdepth 2`             |
+| Find who owns X       | `grep "path/to/X" CODEOWNERS`                   |
 
 ---
 
@@ -84,13 +96,27 @@ pnpm generate example --level=01-foundations --name=my-example
 
 ## Ownership & Review
 
-| Area                             | Owner                          | Review              |
-| -------------------------------- | ------------------------------ | ------------------- |
-| `packages/core/`                 | @khulnasoft/ai-toolkit-core        | 2 approvals         |
-| `packages/providers/{provider}/` | Provider team                  | 1 approval + 1 core |
-| `packages/adapters/`             | Framework teams                | 1 approval          |
+| Area                             | Owner                              | Review              |
+| -------------------------------- | ---------------------------------- | ------------------- |
+| `packages/foundation/`           | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/ai/`                   | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/agents/`               | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/tools/`                | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/workflow/`             | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/sandbox/`              | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/retrieval/`            | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/memory/`               | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/context/`              | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/evals/`                | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/observability/`        | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/security/`             | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/providers/{provider}/` | Provider team                      | 1 approval + 1 core |
+| `packages/integrations/`         | Framework teams                    | 1 approval          |
+| `packages/gateway/`              | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/ui/`                   | @khulnasoft/ai-toolkit-core        | 2 approvals         |
+| `packages/tooling/`              | @khulnasoft/ai-toolkit-core        | 2 approvals         |
 | `examples/`                      | @khulnasoft/ai-toolkit-developers  | 1 approval          |
-| `.github/`                       | @khulnasoft/devops-team        | 1 approval          |
+| `.github/`                       | @khulnasoft/devops-team            | 1 approval          |
 | Root configs                     | @khulnasoft/ai-toolkit-maintainers | 1 approval          |
 
 **See**: `CODEOWNERS` file for complete mapping
@@ -138,16 +164,16 @@ import type { … } from 'ai-toolkit/internal';
 ## Package Naming Convention
 
 ```
-ai                              # Core SDK entry point (npm `ai`)
-@ai-toolkit/{provider}              # Provider (openai, anthropic, etc.)
-@ai-toolkit/{framework}             # Framework adapter (react, vue, angular)
-@ai-toolkit/{gateway,khulnasoft}    # Special-purpose packages
-@example/{name}                     # Examples (not published)
+ai-toolkit                      # Core SDK entry point (npm `ai-toolkit`)
+@ai-toolkit/{provider}          # Provider (openai, anthropic, etc.)
+@ai-toolkit/{framework}         # Framework adapter (react, vue, angular)
+@ai-toolkit/{gateway,khulnasoft} # Special-purpose packages
+@example/{name}                 # Examples (not published)
 ```
 
 **Examples**:
 
-- `ai` — Main SDK
+- `ai-toolkit` — Main SDK
 - `@ai-toolkit/openai` — OpenAI provider
 - `@ai-toolkit/react` — React hooks
 - `@ai-toolkit/google-vertex` — Google Vertex
@@ -235,34 +261,54 @@ Once approved and CI passes, auto-merge happens
 
 ## Testing by Layer
 
-| Layer     | Location                | Command                           |
-| --------- | ----------------------- | --------------------------------- |
-| Core      | `packages/core/*/`      | `pnpm test:core`                  |
-| Providers | `packages/providers/*/` | `pnpm test:providers`             |
-| Adapters  | `packages/adapters/*/`  | `pnpm test:adapters`              |
-| Examples  | `examples/*/*/`         | `pnpm test --filter="@example/*"` |
+| Layer              | Location                    | Command                                        |
+| ------------------ | --------------------------- | ---------------------------------------------- |
+| Foundation         | `packages/foundation/*/`    | `pnpm test:core`                               |
+| AI Core            | `packages/ai/*/`            | `pnpm test:core`                               |
+| Agent Platform     | `packages/agents/*/`        | `pnpm test --filter=@ai-toolkit/agents`        |
+| Tool Platform      | `packages/tools/*/`         | `pnpm test --filter=@ai-toolkit/tools`         |
+| Workflow Engine    | `packages/workflow/*/`      | `pnpm test --filter=@ai-toolkit/workflow`      |
+| Sandbox Runtime    | `packages/sandbox/*/`       | `pnpm test --filter=@ai-toolkit/sandbox`       |
+| Retrieval Layer    | `packages/retrieval/*/`     | `pnpm test --filter=@ai-toolkit/retrieval`     |
+| Memory System      | `packages/memory/*/`        | `pnpm test --filter=@ai-toolkit/memory`        |
+| Context Management | `packages/context/*/`       | `pnpm test --filter=@ai-toolkit/context`       |
+| Evaluation Engine  | `packages/evals/*/`         | `pnpm test --filter=@ai-toolkit/evals`         |
+| Observability      | `packages/observability/*/` | `pnpm test --filter=@ai-toolkit/observability` |
+| Security Layer     | `packages/security/*/`      | `pnpm test --filter=@ai-toolkit/security`      |
+| Providers          | `packages/providers/*/`     | `pnpm test:providers`                          |
+| Integrations       | `packages/integrations/*/`  | `pnpm test:adapters`                           |
+| Examples           | `examples/*/*/`             | `pnpm test --filter="@example/*"`              |
 
 ---
 
 ## Dependencies
 
-### Core Layer Dependencies
+### Foundation Layer Dependencies
 
 ```
-ai ──▶ @ai-toolkit/provider-utils ──▶ @ai-toolkit/provider
-@ai-toolkit/runtime + @ai-toolkit/capabilities (no Node builtins; see ADR-004)
+@ai-toolkit/provider (no internal deps)
+@ai-toolkit/runtime (no internal deps)
+@ai-toolkit/capabilities → @ai-toolkit/runtime
+@ai-toolkit/provider-utils → @ai-toolkit/provider
+@ai-toolkit/valibot → @ai-toolkit/provider-utils
+```
+
+### AI Core Layer Dependencies
+
+```
+ai-toolkit → @ai-toolkit/gateway, @ai-toolkit/provider-utils, @ai-toolkit/provider
 ```
 
 ### Provider Layer Dependencies
 
 ```
-LLM API client → Provider → Core
+LLM API client → Provider → Foundation + Runtime
 ```
 
-### Adapter Layer Dependencies
+### Integration Layer Dependencies
 
 ```
-Framework library → Adapter → Core + Providers
+Framework library → Integration → AI Core + Foundation
 ```
 
 ### Example Dependencies
@@ -362,16 +408,19 @@ cat CODEOWNERS
 
 ## Useful Files
 
-| File                        | Purpose                                 |
-| --------------------------- | --------------------------------------- |
-| `AGENTS.md` + `architecture/`   | Architecture overview + domain docs     |
-| `CONTRIBUTOR_ONBOARDING.md` | New contributor guide                   |
-| `MIGRATION_PLAN.md`         | Migration implementation guide          |
-| `CODEOWNERS`                | Package ownership & review requirements |
-| `ADR/`                      | Architecture decisions                  |
-| `turbo.json`                | Monorepo task configuration             |
-| `pnpm-workspace.yaml`       | Workspace definition                    |
-| `tsconfig.json`             | TypeScript project references           |
+| File                                | Purpose                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| `AGENTS.md` + `architecture/`       | Architecture overview + domain docs                                     |
+| `architecture/domain-mapping.md`    | Canonical package-to-domain mapping                                     |
+| `architecture/DEPENDENCY_RULES.md`  | Layer dependency rules                                                  |
+| `architecture/FUTURE_DOMAINS.md`    | Future domain implementation plans                                      |
+| `CONTRIBUTOR_ONBOARDING.md`         | New contributor guide                                                   |
+| `ENHANCED_REFACTORING_STRUCTURE.md` | Historical refactoring/platform planning snapshot (superseded in parts) |
+| `CODEOWNERS`                        | Package ownership & review requirements                                 |
+| `ADR/`                              | Architecture decisions                                                  |
+| `turbo.json`                        | Monorepo task configuration                                             |
+| `pnpm-workspace.yaml`               | Workspace definition                                                    |
+| `tsconfig.json`                     | TypeScript project references                                           |
 
 ---
 

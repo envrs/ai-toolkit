@@ -1,9 +1,9 @@
 import {
+  baseTsconfigReferences,
   buildPackageJson,
   buildTsconfig,
-  baseTsconfigReferences,
-  TSUP_CONFIG,
   TSCONFIG_BUILD,
+  TSUP_CONFIG,
   TURBO_JSON,
   VERSION_TS,
   vitestConfig,

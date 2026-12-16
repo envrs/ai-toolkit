@@ -1,75 +1,45 @@
-# Root governance
+# Default owners for everything in the repo
 * @khulnasoft/ai-toolkit-maintainers
 
-# ===== CORE LAYER =====
-packages/core/ @khulnasoft/ai-toolkit-core
-packages/core/ai-toolkit/ @khulnasoft/ai-toolkit-core
-packages/core/runtime/ @khulnasoft/ai-toolkit-core
+# Foundation (L0)
+packages/foundation/ @ai-toolkit/core @khulnasoft/ai-toolkit-core
 
-# ===== PROVIDER LAYER =====
+# AI core (L1)
+packages/ai/ @khulnasoft/ai-toolkit-core
+
+# Gateway (L3)
+packages/gateway/ @khulnasoft/ai-toolkit-core
+
+# Providers (L1.5)
 packages/providers/ @khulnasoft/ai-toolkit-providers
 
-# Vercel-maintained providers
-packages/providers/openai/ @khulnasoft/ai-openai
-packages/providers/anthropic/ @khulnasoft/ai-anthropic
-packages/providers/google/ @khulnasoft/ai-google
-packages/providers/google-vertex/ @khulnasoft/ai-google
-packages/providers/amazon-bedrock/ @khulnasoft/ai-aws
-packages/providers/azure/ @khulnasoft/ai-azure
+# Protocol (L2)
+packages/mcp/ @ai-toolkit/mcp
 
-# Community providers
-packages/providers/groq/ @groq-team @khulnasoft/ai-toolkit-providers
-packages/providers/cohere/ @cohere-team @khulnasoft/ai-toolkit-providers
-packages/providers/mistral/ @mistral-team @khulnasoft/ai-toolkit-providers
-packages/providers/openai-compatible/ @khulnasoft/ai-toolkit-providers
+# Integrations (L5)
+packages/integrations/ @khulnasoft/ai-toolkit-adapters
 
-# ===== ADAPTER LAYER =====
-packages/adapters/ @khulnasoft/ai-toolkit-adapters
-packages/adapters/react/ @khulnasoft/ai-react-team
-packages/adapters/rsc/ @khulnasoft/ai-nextjs-team
-packages/adapters/angular/ @angular-community @khulnasoft/ai-toolkit-adapters
-packages/adapters/svelte/ @svelte-community @khulnasoft/ai-toolkit-adapters
-packages/adapters/vue/ @vue-community @khulnasoft/ai-toolkit-adapters
+# UI / Experience (L6)
+packages/ui/ @khulnasoft/ai-react-team @khulnasoft/ai-toolkit
 
-# ===== UI LAYER =====
-packages/ui/ @khulnasoft/ai-react-team
+# Tooling (L6)
+packages/tooling/ @khulnasoft/developer-tools-team
 
-# ===== MCP LAYER =====
-packages/mcp/ @khulnasoft/ai-mcp
+# Testing infrastructure
+packages/testing/ @khulnasoft/ai-toolkit-infrastructure
 
-# ===== SPECIAL & INFRASTRUCTURE =====
-packages/special/ @khulnasoft/ai-toolkit-core
-packages/special/codemod/ @khulnasoft/developer-tools-team
-packages/special/devtools/ @khulnasoft/developer-tools-team
-packages/validation/ @khulnasoft/ai-toolkit-core
-packages/validation/capabilities/ @khulnasoft/ai-toolkit-core
-packages/infrastructure/ @khulnasoft/ai-toolkit-infrastructure
+# Platform domains
+packages/agents/ @khulnasoft/ai-toolkit-core
+packages/tools/ @khulnasoft/ai-toolkit-core
+packages/workflow/ @khulnasoft/ai-toolkit-core
+packages/context/ @khulnasoft/ai-toolkit-core
+packages/memory/ @khulnasoft/ai-toolkit-core
+packages/retrieval/ @khulnasoft/ai-toolkit-core
+packages/evals/ @khulnasoft/ai-toolkit-core
+packages/observability/ @khulnasoft/ai-toolkit-core
+packages/sandbox/ @khulnasoft/ai-toolkit-core
+packages/security/ @khulnasoft/ai-toolkit-core
 
-# ===== EXAMPLES =====
-examples/ @khulnasoft/ai-toolkit-developers
-examples/01-foundations/ @khulnasoft/ai-toolkit-core @khulnasoft/ai-toolkit-developers
-examples/02-framework-integration/ @khulnasoft/ai-toolkit-adapters @khulnasoft/ai-toolkit-developers
-examples/03-integrations/ @khulnasoft/ai-toolkit-providers @khulnasoft/ai-toolkit-developers
-examples/04-tools/ @khulnasoft/ai-toolkit-core @khulnasoft/ai-toolkit-developers
-
-# ===== DOCUMENTATION =====
-apps/docs/ @khulnasoft/documentation-team
-apps/www/ @khulnasoft/marketing-team
-apps/ @khulnasoft/ai-toolkit-maintainers
-architecture/ @khulnasoft/ai-toolkit-maintainers
-
-# ===== CONFIGURATION & CI/CD =====
-.github/ @khulnasoft/devops-team
-.github/workflows/ @khulnasoft/devops-team
-tools/ @khulnasoft/developer-tools-team
-
-# ===== ROOT CONFIGURATION =====
-package.json @khulnasoft/ai-toolkit-maintainers
-pnpm-workspace.yaml @khulnasoft/ai-toolkit-maintainers
-turbo.json @khulnasoft/ai-toolkit-maintainers
-tsconfig.json @khulnasoft/ai-toolkit-maintainers
-biome.json @khulnasoft/ai-toolkit-maintainers
-CODEOWNERS @khulnasoft/ai-toolkit-maintainers
-ARCHITECTURE.md @khulnasoft/ai-toolkit-maintainers
-CONTRIBUTING.md @khulnasoft/ai-toolkit-maintainers
-ADR/ @khulnasoft/ai-toolkit-maintainers
+# Docs
+content/ @khulnasoft/ai-toolkit-maintainers
+architecture/ @khulnasoft/ai-toolkit-core

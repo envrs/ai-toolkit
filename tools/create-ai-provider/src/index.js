@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-import { createProviderPackage } from './create.js';
 import { parseArgs, validateArgs } from './args.js';
-import { ui, chalk } from './logger.js';
+import { createProviderPackage } from './create.js';
+import { chalk, ui } from './logger.js';
 
 const main = async () => {
   const args = parseArgs(process.argv.slice(2));

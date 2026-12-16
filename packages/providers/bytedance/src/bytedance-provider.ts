@@ -1,13 +1,13 @@
 import {
-  NoSuchModelError,
   type Experimental_VideoModelV4,
   type ImageModelV4,
+  NoSuchModelError,
   type ProviderV4,
 } from '@ai-toolkit/provider';
 import {
+  type FetchFunction,
   loadApiKey,
   withoutTrailingSlash,
-  type FetchFunction,
 } from '@ai-toolkit/provider-utils';
 import { ByteDanceImageModel } from './bytedance-image-model';
 import type { ByteDanceImageModelId } from './bytedance-image-settings';

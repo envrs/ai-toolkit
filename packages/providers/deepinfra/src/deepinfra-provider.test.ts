@@ -1,16 +1,17 @@
-import { DeepInfraImageModel } from './deepinfra-image-model';
-import { createDeepInfra } from './deepinfra-provider';
 import {
   OpenAICompatibleChatLanguageModel,
   OpenAICompatibleCompletionLanguageModel,
   OpenAICompatibleEmbeddingModel,
 } from '@ai-toolkit/openai-compatible';
-import { LanguageModelV3, EmbeddingModelV3 } from '@ai-toolkit/provider';
+import type { EmbeddingModelV3, LanguageModelV3 } from '@ai-toolkit/provider';
 import { loadApiKey } from '@ai-toolkit/provider-utils';
-import { describe, it, expect, vi, beforeEach, Mock } from 'vitest';
+import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
+import { DeepInfraImageModel } from './deepinfra-image-model';
+import { createDeepInfra } from './deepinfra-provider';
 
 // Add type assertion for the mocked class
-const OpenAICompatibleChatLanguageModelMock = OpenAICompatibleChatLanguageModel as unknown as Mock;
+const OpenAICompatibleChatLanguageModelMock =
+  OpenAICompatibleChatLanguageModel as unknown as Mock;
 
 vi.mock('@ai-toolkit/openai-compatible', () => ({
   OpenAICompatibleChatLanguageModel: vi.fn(),
@@ -32,15 +33,15 @@ vi.mock('./deepinfra-image-model', () => ({
 }));
 
 describe('DeepInfraProvider', () => {
-  let mockLanguageModel: LanguageModelV3;
-  let mockEmbeddingModel: EmbeddingModelV3;
+  let _mockLanguageModel: LanguageModelV3;
+  let _mockEmbeddingModel: EmbeddingModelV3;
 
   beforeEach(() => {
     // Mock implementations of models
-    mockLanguageModel = {
+    _mockLanguageModel = {
       // Add any required methods for LanguageModelV3
     } as LanguageModelV3;
-    mockEmbeddingModel = {
+    _mockEmbeddingModel = {
       // Add any required methods for EmbeddingModelV3
     } as EmbeddingModelV3;
 
@@ -51,10 +52,11 @@ describe('DeepInfraProvider', () => {
   describe('createDeepInfra', () => {
     it('should create a DeepInfraProvider instance with default options', () => {
       const provider = createDeepInfra();
-      const model = provider('model-id');
+      const _model = provider('model-id');
 
       // Use the mocked version
-      const constructorCall = OpenAICompatibleChatLanguageModelMock.mock.calls[0];
+      const constructorCall =
+        OpenAICompatibleChatLanguageModelMock.mock.calls[0];
       const config = constructorCall[1];
       config.headers();
 
@@ -72,9 +74,10 @@ describe('DeepInfraProvider', () => {
         headers: { 'Custom-Header': 'value' },
       };
       const provider = createDeepInfra(options);
-      const model = provider('model-id');
+      const _model = provider('model-id');
 
-      const constructorCall = OpenAICompatibleChatLanguageModelMock.mock.calls[0];
+      const constructorCall =
+        OpenAICompatibleChatLanguageModelMock.mock.calls[0];
       const config = constructorCall[1];
       config.headers();
 
@@ -157,7 +160,10 @@ describe('DeepInfraProvider', () => {
       const model = provider.image(modelId);
 
       expect(model).toBeInstanceOf(DeepInfraImageModel);
-      expect(DeepInfraImageModel).toHaveBeenCalledWith(modelId, expect.any(Object));
+      expect(DeepInfraImageModel).toHaveBeenCalledWith(
+        modelId,
+        expect.any(Object),
+      );
     });
 
     it('should respect custom baseURL', () => {
@@ -165,7 +171,7 @@ describe('DeepInfraProvider', () => {
       const provider = createDeepInfra({ baseURL: customBaseURL });
       const modelId = 'deepinfra-image-model';
 
-      const model = provider.image(modelId);
+      const _model = provider.image(modelId);
 
       expect(DeepInfraImageModel).toHaveBeenCalledWith(
         modelId,

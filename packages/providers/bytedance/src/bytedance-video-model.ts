@@ -1,11 +1,11 @@
 import {
   AITOOLKITError,
+  type SharedV4Warning,
   type Experimental_VideoModelV4 as VideoModelV4,
   type Experimental_VideoModelV4CallOptions as VideoModelV4CallOptions,
   type Experimental_VideoModelV4File as VideoModelV4File,
   type Experimental_VideoModelV4OperationStartResult as VideoModelV4OperationStartResult,
   type Experimental_VideoModelV4OperationStatusResult as VideoModelV4OperationStatusResult,
-  type SharedV4Warning,
 } from '@ai-toolkit/provider';
 import {
   combineHeaders,
@@ -20,8 +20,8 @@ import {
 import { z } from 'zod/v4';
 import type { ByteDanceConfig } from './bytedance-config';
 import {
-  byteDanceVideoModelOptionsSchema,
   type ByteDanceVideoModelOptions,
+  byteDanceVideoModelOptionsSchema,
 } from './bytedance-video-model-options';
 import type { ByteDanceVideoModelId } from './bytedance-video-settings';
 
@@ -102,8 +102,7 @@ function resolveStartImage(
   return getFirstFrameImage(options) ?? options.image;
 }
 
-const isVideoFile = (f: VideoModelV4File) =>
-  f.mediaType != null && f.mediaType.startsWith('video/');
+const isVideoFile = (f: VideoModelV4File) => f.mediaType?.startsWith('video/');
 
 function resolveReferenceContent(
   options: VideoModelV4CallOptions,

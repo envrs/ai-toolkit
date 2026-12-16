@@ -2,9 +2,8 @@
   "private": true,
   "name": "ai-monorepo",
   "scripts": {
-    "build": "turbo build --concurrency 1",
-    "build:examples": "turbo --filter \"./examples/**\" build",
-    "build:packages": "turbo --filter \"./packages/**\" build",
+    "build": "turbo build --concurrency 2",
+    "build:packages": "turbo build --filter './packages/**' --concurrency 2",
     "build:core": "turbo build:core",
     "build:providers": "turbo build:providers",
     "build:adapters": "turbo build:adapters",
@@ -37,11 +36,20 @@
     "health-check": "node tools/scripts/health-check.mjs",
     "inventory": "node tools/scripts/inventory.mjs",
     "inventory:check": "node tools/scripts/inventory.mjs --check",
+    "platform-inventory": "node tools/scripts/platform-inventory.mjs",
+    "platform-inventory:check": "node tools/scripts/platform-inventory.mjs --check",
+    "platform-registry": "pnpm --filter @ai-toolkit/platform generate-registry",
     "baseline": "node tools/scripts/baseline.mjs",
     "generate": "node tools/scripts/generate.mjs",
     "create-provider": "node tools/create-ai-provider/src/index.js",
     "validate-structure": "node tools/scripts/validate-structure.mjs",
-    "find-package": "node tools/scripts/find-package.mjs"
+    "arch:deps": "node tools/scripts/check-dependency-direction.mjs",
+    "arch:capabilities": "node tools/scripts/generate-capability-matrix.mjs",
+    "arch:capabilities:check": "node tools/scripts/generate-capability-matrix.mjs --check",
+    "arch:validate": "pnpm arch:deps && pnpm arch:capabilities:check && pnpm validate-structure",
+    "arch:inspect": "node tools/scripts/arch-inspect.mjs",
+    "find-package": "node tools/scripts/find-package.mjs",
+    "arch:platform": "node tools/scripts/check-platform-registry.mjs"
   },
   "lint-staged": {
     "*": [
@@ -49,13 +57,12 @@
     ]
   },
   "devDependencies": {
-    "@biomejs/biome": "2.2.4",
     "@changesets/cli": "2.27.10",
     "@playwright/test": "^1.44.1",
     "del-cli": "^5.1.0",
     "eslint": "8.57.1",
     "eslint-config-khulnasoft-ai": "workspace:*",
-    "husky": "^8.0.0",
+    "husky": "^9.1.7",
     "lint-staged": "15.2.10",
     "next": "15.0.7",
     "playwright": "^1.44.1",
@@ -64,14 +71,13 @@
     "publint": "0.2.12",
     "react": "19.0.0-rc-cc1ec60d0d-20240607",
     "react-dom": "19.0.0-rc-cc1ec60d0d-20240607",
-    "remark-cli": "^12.0.1",
-    "turbo": "2.4.4",
+    "turbo": "2.11.14",
     "typescript": "5.8.3",
     "update-ts-references": "^3.6.0",
-    "vitest": "2.1.4"
+    "vitest": "4.1.0"
   },
   "engines": {
-    "node": "^18.0.0 || ^20.0.0 || ^22.0.0"
+    "node": "^18.0.0 || ^20.0.0 || ^22.0.0 || ^24.0.0"
   },
   "homepage": "https://studio.khulnasoft.com/docs",
   "repository": {
@@ -106,14 +112,17 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "@nestjs/core",
-      "@sentry/cli",
+      "core-js",
       "esbuild",
-      "lmdb",
-      "msgpackr-extract",
       "msw",
       "protobufjs",
       "sharp"
-    ]
+    ],
+    "overrides": {
+      "tinyexec": "1.0.2"
+    }
+  },
+  "dependencies": {
+    "biome": "^0.3.3"
   }
 }

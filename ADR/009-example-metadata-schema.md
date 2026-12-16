@@ -14,9 +14,8 @@ Implemented with the following deltas from the Decision above:
   `02-framework-integration`, `03-integrations`, `04-tools` (replacing the
   proposed `foundations`, `advanced-patterns`, `production-apps` set).
 - A central `examples/registry.json` index exists alongside the per-example
-  `example.json` files (consumed by `apps/www/lib/templates.ts`).
-- `examples/04-tools/playground` was kept as an example instead of being
-  promoted to `apps/playground`.
+  `example.json` files.
+- `examples/04-tools/playground` was kept as an example (no `apps/` workspace).
 
 ---
 
@@ -26,7 +25,7 @@ Implemented with the following deltas from the Decision above:
 
 ## Decision
 
-- Examples are content, not platform code: they are runnable, categorized, and consumed by apps (docs, www), never depended upon by `packages/*`.
+- Examples are content, not platform code: they are runnable, categorized, and never depended upon by `packages/*`.
 - Every example declares `example.json`:
   ```json
   {
@@ -39,8 +38,7 @@ Implemented with the following deltas from the Decision above:
     "docs": "relative/path.md"
   }
   ```
-- `examples/playground` is promoted to `apps/playground`; it is an app, not an example.
-- A generator (`tools/scripts/generate.mjs` extension) scaffolds new examples with valid metadata; the validator requires valid `example.json` for new examples and a catalog is generated for `apps/docs`.
+- A generator (`tools/scripts/generate.mjs` extension) scaffolds new examples with valid metadata; the validator requires valid `example.json` for new examples and a catalog may be generated from example metadata.
 
 ## Rationale
 

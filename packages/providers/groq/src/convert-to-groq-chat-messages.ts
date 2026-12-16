@@ -1,8 +1,13 @@
-import { LanguageModelV3Prompt, UnsupportedFunctionalityError } from '@ai-toolkit/provider';
-import { GroqChatPrompt } from './groq-api-types';
+import {
+  type LanguageModelV3Prompt,
+  UnsupportedFunctionalityError,
+} from '@ai-toolkit/provider';
 import { convertToBase64 } from '@ai-toolkit/provider-utils';
+import type { GroqChatPrompt } from './groq-api-types';
 
-export function convertToGroqChatMessages(prompt: LanguageModelV3Prompt): GroqChatPrompt {
+export function convertToGroqChatMessages(
+  prompt: LanguageModelV3Prompt,
+): GroqChatPrompt {
   const messages: GroqChatPrompt = [];
 
   for (const { role, content } of prompt) {
@@ -32,7 +37,8 @@ export function convertToGroqChatMessages(prompt: LanguageModelV3Prompt): GroqCh
                   });
                 }
 
-                const mediaType = part.mediaType === 'image/*' ? 'image/jpeg' : part.mediaType;
+                const mediaType =
+                  part.mediaType === 'image/*' ? 'image/jpeg' : part.mediaType;
 
                 return {
                   type: 'image_url',
@@ -43,6 +49,11 @@ export function convertToGroqChatMessages(prompt: LanguageModelV3Prompt): GroqCh
                         : `data:${mediaType};base64,${convertToBase64(part.data)}`,
                   },
                 };
+              }
+              default: {
+                throw new UnsupportedFunctionalityError({
+                  functionality: 'unsupported content part type',
+                });
               }
             }
           }),

@@ -1,8 +1,8 @@
 'use client';
 
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import { cn } from './utils';
 
 export interface Column<T> {
@@ -40,8 +40,8 @@ export function DataTable<T>({
     if (!column?.sortValue) return data;
     const { dir } = sort;
     return [...data].sort((a, b) => {
-      const aValue = column.sortValue!(a);
-      const bValue = column.sortValue!(b);
+      const aValue = column.sortValue?.(a);
+      const bValue = column.sortValue?.(b);
       if (typeof aValue === 'number' && typeof bValue === 'number') {
         return dir === 'asc' ? aValue - bValue : bValue - aValue;
       }
@@ -88,6 +88,7 @@ export function DataTable<T>({
                 >
                   {column.sortValue ? (
                     <button
+                      type="button"
                       onClick={() => toggleSort(column.id)}
                       className="inline-flex items-center gap-1 hover:text-foreground"
                     >
@@ -149,6 +150,7 @@ export function DataTable<T>({
         </p>
         <div className="flex items-center gap-1">
           <button
+            type="button"
             disabled={safePage === 0}
             onClick={() => setPage(value => Math.max(0, value - 1))}
             aria-label="Previous page"
@@ -160,6 +162,7 @@ export function DataTable<T>({
             {safePage + 1} / {pageCount}
           </span>
           <button
+            type="button"
             disabled={safePage === pageCount - 1}
             onClick={() => setPage(value => Math.min(pageCount - 1, value + 1))}
             aria-label="Next page"

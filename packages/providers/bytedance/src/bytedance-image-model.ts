@@ -16,8 +16,8 @@ import {
 import { z } from 'zod/v4';
 import type { ByteDanceConfig } from './bytedance-config';
 import {
-  byteDanceImageModelOptionsSchema,
   type ByteDanceImageModelOptions,
+  byteDanceImageModelOptionsSchema,
 } from './bytedance-image-model-options';
 import type { ByteDanceImageModelId } from './bytedance-image-settings';
 
