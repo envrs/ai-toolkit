@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "ver_01JEXAMPLE",
+  "task_id": "task_01JEXAMPLE",
+  "repository": {
+    "provider": "github",
+    "repository_id": "repo_01JEXAMPLE",
+    "base_sha": "0123456789abcdef0123456789abcdef01234567",
+    "candidate_commit_sha": "abcdef0123456789abcdef0123456789abcdef01",
+    "candidate_tree_sha": "11223344556677889900aabbccddeeff00112233"
+  },
+  "candidate": {
+    "patch_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "changed_paths": ["src/http/correlation-id.ts", "tests/http/correlation-id.test.ts"],
+    "artifact_id": "art_candidate_01JEXAMPLE"
+  },
+  "checks": [
+    { "id": "format", "status": "passed", "tool": "formatter", "tool_version": "pinned-version", "artifact_id": "art_format_log" },
+    { "id": "typecheck", "status": "passed", "tool": "type-checker", "tool_version": "pinned-version", "artifact_id": "art_typecheck_log" },
+    { "id": "unit-tests", "status": "passed", "tool": "test-runner", "tool_version": "pinned-version", "artifact_id": "art_unit_log" },
+    { "id": "security", "status": "passed", "tool": "security-scanner", "tool_version": "pinned-version", "artifact_id": "art_security_log" },
+    { "id": "independent-review", "status": "passed", "tool": "review-agent", "tool_version": "review-policy-1", "artifact_id": "art_review" }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_at": "2026-12-16T12:00:00Z",
+    "verifier_identity": "verification-service",
+    "policy_version": "verification-policy-1"
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "verification-signing-key-2026-01",
+    "value": "REPLACE_WITH_REAL_SIGNATURE"
+  },
+  "publication": {
+    "authorized": false,
+    "target_branch": "main",
+    "action": "create_draft_pull_request"
+  }
+}
