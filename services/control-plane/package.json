@@ -1,0 +1,54 @@
+{
+  "name": "@ai-toolkit/control-plane",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "sideEffects": false,
+  "stability": "internal",
+  "owners": [
+    "@khulnasoft/ai-toolkit-core"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "source": "./src/index.ts",
+  "files": [
+    "dist/**/*",
+    "src"
+  ],
+  "scripts": {
+    "build": "pnpm clean && tsup --tsconfig tsconfig.build.json",
+    "clean": "del-cli dist *.tsbuildinfo",
+    "lint": "eslint \"./**/*.ts*\"",
+    "type-check": "tsc --build",
+    "prettier-check": "prettier --check \"./**/*.ts*\"",
+    "test": "vitest --config vitest.node.config.js --run"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@ai-toolkit/platform-contracts": "workspace:*",
+    "@ai-toolkit/platform-domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.24",
+    "@khulnasoft/ai-tsconfig": "workspace:*",
+    "del-cli": "^5.1.0",
+    "tsup": "^8",
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khulnasoft/ai-toolkit.git"
+  }
+}

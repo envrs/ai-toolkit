@@ -40,6 +40,14 @@ packages/observability/ @khulnasoft/ai-toolkit-core
 packages/sandbox/ @khulnasoft/ai-toolkit-core
 packages/security/ @khulnasoft/ai-toolkit-core
 
+# Platform blueprint (architecture/PLAN, ADR-010)
+packages/platform/ @khulnasoft/ai-toolkit-core
+services/ @khulnasoft/ai-toolkit-core
+apps/ @khulnasoft/ai-toolkit-core
+workers/ @khulnasoft/ai-toolkit-core
+integrations/ @khulnasoft/ai-toolkit-core
+infra/ @khulnasoft/ai-toolkit-infrastructure
+
 # Docs
 content/ @khulnasoft/ai-toolkit-maintainers
 architecture/ @khulnasoft/ai-toolkit-core

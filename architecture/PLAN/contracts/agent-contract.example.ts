@@ -1,8 +1,16 @@
 /** Example platform-owned contracts. Keep provider/workflow SDK types out of these. */
 
 export type AgentOutcome<TOutput> =
-  | { status: 'completed'; output: TOutput; artifactIds: string[]; evidenceIds: string[] }
-  | { status: 'needs_input'; questions: Array<{ id: string; question: string }> }
+  | {
+      status: 'completed';
+      output: TOutput;
+      artifactIds: string[];
+      evidenceIds: string[];
+    }
+  | {
+      status: 'needs_input';
+      questions: Array<{ id: string; question: string }>;
+    }
   | { status: 'blocked'; reason: string; retryable: boolean }
   | { status: 'failed'; code: string; message: string; retryable: boolean }
   | { status: 'cancelled'; reason?: string };
@@ -54,9 +62,18 @@ export interface ToolRequest<TInput = unknown> {
 }
 
 export type PolicyDecision =
-  | { decision: 'allow'; decisionId: string; grantId: string; expiresAt: string }
+  | {
+      decision: 'allow';
+      decisionId: string;
+      grantId: string;
+      expiresAt: string;
+    }
   | { decision: 'deny'; decisionId: string; reasonCode: string }
-  | { decision: 'require_approval'; decisionId: string; approvalRequestId: string };
+  | {
+      decision: 'require_approval';
+      decisionId: string;
+      approvalRequestId: string;
+    };
 
 export interface EvidenceReference {
   artifactId: string;

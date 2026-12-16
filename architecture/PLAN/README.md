@@ -76,20 +76,20 @@ ai-toolkit-blueprints/
 
 ## Terminology
 
-| Term | Meaning |
-|---|---|
-| Project | Tenant-owned engineering workspace and policies |
-| Repository | Connected source-control repository |
-| Snapshot | Immutable repository revision used by a task |
-| Task | Developer objective with constraints and acceptance criteria |
-| Plan | Versioned DAG of task steps |
-| Agent run | Bounded execution by a specialized agent role |
-| Tool invocation | A policy-checked operation requested by an agent |
-| Workspace | Isolated checkout / worktree / sandbox for a task |
-| Candidate | Immutable proposed change set tied to a base revision |
+| Term              | Meaning                                                                |
+| ----------------- | ---------------------------------------------------------------------- |
+| Project           | Tenant-owned engineering workspace and policies                        |
+| Repository        | Connected source-control repository                                    |
+| Snapshot          | Immutable repository revision used by a task                           |
+| Task              | Developer objective with constraints and acceptance criteria           |
+| Plan              | Versioned DAG of task steps                                            |
+| Agent run         | Bounded execution by a specialized agent role                          |
+| Tool invocation   | A policy-checked operation requested by an agent                       |
+| Workspace         | Isolated checkout / worktree / sandbox for a task                      |
+| Candidate         | Immutable proposed change set tied to a base revision                  |
 | Evidence manifest | Machine-readable record of candidate identity and verification results |
-| Approval | Authorization to perform a specific action on a specific candidate |
-| Worker | Registered execution capacity with declared capabilities |
+| Approval          | Authorization to perform a specific action on a specific candidate     |
+| Worker            | Registered execution capacity with declared capabilities               |
 
 ## Scope and maturity
 

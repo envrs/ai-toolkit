@@ -3,8 +3,14 @@
   "compilerOptions": {
     "target": "ES2018",
     "stripInternal": true,
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "types": ["@types/node"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "types": [
+      "@types/node"
+    ],
     "composite": true,
     "rootDir": ".",
     "outDir": "dist"
@@ -19,16 +25,16 @@
   ],
   "references": [
     {
-      "path": "../../testing/test-server"
+      "path": "../../foundation/provider"
+    },
+    {
+      "path": "../../foundation/utils"
     },
     {
       "path": "../../gateway/core"
     },
     {
-      "path": "../../foundation/provider"
-    },
-    {
-      "path": "../../foundation/utils"
+      "path": "../../testing/test-server"
     }
   ]
 }

@@ -14,13 +14,13 @@
   ],
   "references": [
     {
+      "path": "../../foundation/provider"
+    },
+    {
       "path": "../../foundation/utils"
     },
     {
       "path": "../../testing/test-server"
-    },
-    {
-      "path": "../../foundation/provider"
     }
   ]
 }

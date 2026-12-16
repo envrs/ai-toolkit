@@ -21,13 +21,13 @@ It must not promise autonomous correctness. The platform makes work faster by co
 
 ## 3. Product surfaces
 
-| Surface | Primary user | Responsibilities |
-|---|---|---|
-| `aitk` CLI | Developer / automation | Init, analyze, task, run, verify, review, logs, auth |
-| IDE extension | Developer | Context-aware assistance, task launch, diff and approval view |
-| Web console | Team / administrator | Projects, runs, workers, costs, policies, approvals and audit |
-| Public API / SDK | Integrator | Submit tasks, subscribe to status, retrieve artifacts |
-| GitHub App | Repository owner | Read repository context and create authorized draft PRs |
+| Surface          | Primary user           | Responsibilities                                              |
+| ---------------- | ---------------------- | ------------------------------------------------------------- |
+| `aitk` CLI       | Developer / automation | Init, analyze, task, run, verify, review, logs, auth          |
+| IDE extension    | Developer              | Context-aware assistance, task launch, diff and approval view |
+| Web console      | Team / administrator   | Projects, runs, workers, costs, policies, approvals and audit |
+| Public API / SDK | Integrator             | Submit tasks, subscribe to status, retrieve artifacts         |
+| GitHub App       | Repository owner       | Read repository context and create authorized draft PRs       |
 
 ## 4. Design principles
 

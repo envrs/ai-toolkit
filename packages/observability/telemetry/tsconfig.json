@@ -1,5 +1,24 @@
 {
   "extends": "../../../tools/tsconfig/ts-library.json",
-  "compilerOptions": { "composite": true, "rootDir": "src", "outDir": "dist" },
-  "exclude": ["dist", "node_modules", "tsup.config.ts"]
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "exclude": [
+    "dist",
+    "node_modules",
+    "tsup.config.ts"
+  ],
+  "references": [
+    {
+      "path": "../../foundation/provider"
+    },
+    {
+      "path": "../../foundation/runtime"
+    },
+    {
+      "path": "../../foundation/utils"
+    }
+  ]
 }

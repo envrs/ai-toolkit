@@ -6,18 +6,18 @@ Use Vercel AI SDK as a source of proven AI application and provider integration 
 
 ## Reuse as patterns
 
-| Vercel AI SDK concept | Pattern to learn from | AI Toolkit adaptation |
-|---|---|---|
-| Provider specifications | Stable interfaces decouple core logic from vendors | Platform-owned model capability contracts and adapters |
-| Provider utilities | Shared HTTP/schema/streaming infrastructure | Common model and connector adapter utilities |
-| Stream text loop | Multi-step tool execution and stop conditions | Durable task-step graph with budget and recovery |
-| Model capability catalogs | Feature metadata drives behavior/docs | Capability-aware model routing and tool eligibility |
-| MCP integration | Standardized external tool connections | Connector option behind central capability broker |
-| Workflow integration | Durable execution boundary | Workflow engine owns task progression |
-| Harness abstraction | Common contract around coding runtimes | Agent adapters operate on platform-provided workspace |
-| Sandbox abstraction | Explicit filesystem/process/network boundaries | Disposable per-task execution with policy enforcement |
-| OPA integration | Policy decisions can gate tool approvals | Central authorization service for every high-risk operation |
-| DevTools / telemetry | Runs and model steps are inspectable | Production-safe trace/evidence model with redaction |
+| Vercel AI SDK concept     | Pattern to learn from                              | AI Toolkit adaptation                                       |
+| ------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
+| Provider specifications   | Stable interfaces decouple core logic from vendors | Platform-owned model capability contracts and adapters      |
+| Provider utilities        | Shared HTTP/schema/streaming infrastructure        | Common model and connector adapter utilities                |
+| Stream text loop          | Multi-step tool execution and stop conditions      | Durable task-step graph with budget and recovery            |
+| Model capability catalogs | Feature metadata drives behavior/docs              | Capability-aware model routing and tool eligibility         |
+| MCP integration           | Standardized external tool connections             | Connector option behind central capability broker           |
+| Workflow integration      | Durable execution boundary                         | Workflow engine owns task progression                       |
+| Harness abstraction       | Common contract around coding runtimes             | Agent adapters operate on platform-provided workspace       |
+| Sandbox abstraction       | Explicit filesystem/process/network boundaries     | Disposable per-task execution with policy enforcement       |
+| OPA integration           | Policy decisions can gate tool approvals           | Central authorization service for every high-risk operation |
+| DevTools / telemetry      | Runs and model steps are inspectable               | Production-safe trace/evidence model with redaction         |
 
 ## Do not copy blindly
 

@@ -9,6 +9,7 @@ Deliver one complete and safe vertical slice before broadening the platform. Eac
 **Build:** monorepo, project/task domain models, API skeleton, CLI skeleton, database migrations, provider adapter interface, telemetry conventions and architecture decisions.
 
 **Exit criteria:**
+
 - `aitk` can authenticate and select a project.
 - API can create/read/cancel a task.
 - Task transitions are validated and audited.
@@ -20,6 +21,7 @@ Deliver one complete and safe vertical slice before broadening the platform. Eac
 **Build:** secure snapshot acquisition, file inventory, TypeScript/JavaScript and Python indexing, Rust baseline indexing, symbol/path search, package graph and source-linked context retrieval.
 
 **Exit criteria:**
+
 - Every index is bound to a repository commit SHA.
 - Source references resolve to exact revision and line ranges.
 - Incremental indexing agrees with full indexing on test fixtures.
@@ -31,6 +33,7 @@ Deliver one complete and safe vertical slice before broadening the platform. Eac
 **Build:** provider adapters, model router v1, planner, one bounded coding agent, workflow engine, tool broker and task event stream.
 
 **Exit criteria:**
+
 - A task can be planned, executed, cancelled and resumed.
 - Every tool invocation has a policy decision.
 - Agent output is stored as an artifact, not applied directly to a shared branch.
@@ -41,6 +44,7 @@ Deliver one complete and safe vertical slice before broadening the platform. Eac
 **Build:** isolated workspace worker, Git worktree handling, build/test runner, verification service, evidence manifest and separate publisher service.
 
 **Exit criteria:**
+
 - Agent-generated code runs only inside an isolated workspace.
 - Worker leases have heartbeat and fencing.
 - Verifier independently recomputes candidate identity.
@@ -53,6 +57,7 @@ Deliver one complete and safe vertical slice before broadening the platform. Eac
 **Build:** analyst, planner, implementer, test, security and reviewer roles; dependency-aware parallelism; bounded repair loops; agent evaluation suite.
 
 **Exit criteria:**
+
 - Parallel tasks use independent workspaces or explicit conflict control.
 - Agent roles have typed inputs/outputs and capabilities.
 - Independent review is traceable and cannot self-approve publication.
@@ -63,6 +68,7 @@ Deliver one complete and safe vertical slice before broadening the platform. Eac
 **Build:** Linux worker pool, remote cache, worker capability scheduling, then macOS/Windows workers and optional GPU pool.
 
 **Exit criteria:**
+
 - Worker identities, leases and artifact provenance are verified.
 - Cache keys include toolchain and all relevant inputs.
 - Cross-tenant cache isolation is tested.
@@ -74,6 +80,7 @@ Deliver one complete and safe vertical slice before broadening the platform. Eac
 **Build:** web console, IDE extension, task visualization, approval UX, architecture explorer, project policies and usage reporting.
 
 **Exit criteria:**
+
 - CLI/API/IDE agree on task state.
 - Approval UI displays exact candidate and action being authorized.
 - Audit and trace access is tenant-scoped.
@@ -84,6 +91,7 @@ Deliver one complete and safe vertical slice before broadening the platform. Eac
 **Build:** scheduled repository scans, architecture drift, dependency/security watch, test quality insights, provenance-aware memory and recommendations.
 
 **Exit criteria:**
+
 - Recommendations reference evidence and can be dismissed or acted on.
 - Memories carry source revision and revalidation policy.
 - No autonomous side effect occurs without configured authorization.

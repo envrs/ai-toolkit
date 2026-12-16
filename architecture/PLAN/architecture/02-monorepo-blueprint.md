@@ -121,17 +121,17 @@ Domain packages must not import web frameworks, database clients, provider SDK i
 
 ## 5. Package ownership
 
-| Area | Owns | Must not own |
-|---|---|---|
-| Domain | IDs, state machines, invariants | HTTP/database implementation |
-| Model router | Model capability and selection policy | Task persistence |
-| Agent runtime | Agent lifecycle and typed I/O | Arbitrary infrastructure access |
-| Context engine | Retrieval and context provenance | User authorization decisions |
-| Workflow | Durable execution definitions | Tool-specific credentials |
-| Tool registry | Capability metadata | Secret values |
-| Sandbox | Workspace lifecycle boundary | GitHub publisher credentials |
-| Verification | Validation results | Candidate modification |
-| Publisher | Authorized publication | Code generation or verification claims |
+| Area           | Owns                                  | Must not own                           |
+| -------------- | ------------------------------------- | -------------------------------------- |
+| Domain         | IDs, state machines, invariants       | HTTP/database implementation           |
+| Model router   | Model capability and selection policy | Task persistence                       |
+| Agent runtime  | Agent lifecycle and typed I/O         | Arbitrary infrastructure access        |
+| Context engine | Retrieval and context provenance      | User authorization decisions           |
+| Workflow       | Durable execution definitions         | Tool-specific credentials              |
+| Tool registry  | Capability metadata                   | Secret values                          |
+| Sandbox        | Workspace lifecycle boundary          | GitHub publisher credentials           |
+| Verification   | Validation results                    | Candidate modification                 |
+| Publisher      | Authorized publication                | Code generation or verification claims |
 
 ## 6. Build and release rules
 

@@ -5,10 +5,21 @@
     "rootDir": "src",
     "outDir": "dist"
   },
-  "exclude": ["dist", "build", "node_modules", "tsup.config.ts"],
+  "exclude": [
+    "dist",
+    "build",
+    "node_modules",
+    "tsup.config.ts"
+  ],
   "references": [
-    { "path": "../../foundation/utils" },
-    { "path": "../../testing/test-server" },
-    { "path": "../../foundation/provider" }
+    {
+      "path": "../../foundation/provider"
+    },
+    {
+      "path": "../../foundation/utils"
+    },
+    {
+      "path": "../../testing/test-server"
+    }
   ]
 }
