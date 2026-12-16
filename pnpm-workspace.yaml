@@ -40,6 +40,13 @@ packages:
 
   # Other workspaces
   - 'tools/*'
+  # Platform blueprint (architecture/PLAN): deployable apps, services, workers,
+  # and platform packages. See ADR-010.
+  - 'apps/*'
+  - 'services/*'
+  - 'workers/*'
+  - 'integrations/*'
+  - 'packages/platform/*'
   # Examples are organized into categorized subdirectories (01-foundations, 02-framework-integration, 03-integrations, 04-tools)
   - 'examples/*/*'
 allowBuilds:

@@ -27,17 +27,17 @@ flowchart TD
 
 ## 3. Index layers
 
-| Index | Captures | Typical query |
-|---|---|---|
-| File inventory | Paths, language, size, generated/vendor status | What changed? |
-| Symbol index | Types, functions, methods, exports and locations | Where is API X defined? |
-| Reference index | Imports, calls, usages, inheritance and references | Who depends on X? |
-| Package graph | Workspace and external dependencies | What is the dependency boundary? |
-| Architecture graph | Services, modules, interfaces, flows and docs | How does request Y move? |
-| Full-text index | Exact source/document text | Find exact string or configuration |
-| Semantic index | Meaning-oriented code/doc summaries | Find related implementation |
-| Test map | Test files, symbols covered, fixtures, commands | Which tests might cover this change? |
-| Git history | Commit, author, diff, blame and change frequency | Why did this code change? |
+| Index              | Captures                                           | Typical query                        |
+| ------------------ | -------------------------------------------------- | ------------------------------------ |
+| File inventory     | Paths, language, size, generated/vendor status     | What changed?                        |
+| Symbol index       | Types, functions, methods, exports and locations   | Where is API X defined?              |
+| Reference index    | Imports, calls, usages, inheritance and references | Who depends on X?                    |
+| Package graph      | Workspace and external dependencies                | What is the dependency boundary?     |
+| Architecture graph | Services, modules, interfaces, flows and docs      | How does request Y move?             |
+| Full-text index    | Exact source/document text                         | Find exact string or configuration   |
+| Semantic index     | Meaning-oriented code/doc summaries                | Find related implementation          |
+| Test map           | Test files, symbols covered, fixtures, commands    | Which tests might cover this change? |
+| Git history        | Commit, author, diff, blame and change frequency   | Why did this code change?            |
 
 ## 4. Language strategy
 

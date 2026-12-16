@@ -1,0 +1,37 @@
+{
+  "name": "aitk",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "bin": {
+    "aitk": "./dist/index.mjs"
+  },
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "source": "./src/index.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "pnpm clean && tsup --tsconfig tsconfig.build.json",
+    "clean": "del-cli dist *.tsbuildinfo",
+    "lint": "eslint \"./**/*.ts*\"",
+    "type-check": "tsc --build",
+    "prettier-check": "prettier --check \"./**/*.ts*\""
+  },
+  "devDependencies": {
+    "@types/node": "20.17.24",
+    "@khulnasoft/ai-tsconfig": "workspace:*",
+    "del-cli": "^5.1.0",
+    "tsup": "^8",
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khulnasoft/ai-toolkit.git"
+  }
+}

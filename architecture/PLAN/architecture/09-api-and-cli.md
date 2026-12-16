@@ -6,22 +6,22 @@ Use a versioned REST API initially, with server-sent events or WebSocket subscri
 
 ### Resource endpoints
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/v1/projects` | Create project |
-| GET | `/v1/projects/{projectId}` | Read project |
-| POST | `/v1/projects/{projectId}/repositories` | Connect repository |
-| POST | `/v1/repositories/{repositoryId}/index` | Request indexing |
-| GET | `/v1/repositories/{repositoryId}/graph` | Retrieve architecture graph |
-| POST | `/v1/tasks` | Submit engineering task |
-| GET | `/v1/tasks/{taskId}` | Read task state |
-| POST | `/v1/tasks/{taskId}/cancel` | Cancel task |
-| GET | `/v1/tasks/{taskId}/events` | Subscribe/read task events |
-| GET | `/v1/tasks/{taskId}/artifacts` | List candidate/evidence artifacts |
-| POST | `/v1/tasks/{taskId}/approvals` | Grant/reject scoped approval |
-| POST | `/v1/tasks/{taskId}/publish` | Request authorized draft-PR publication |
-| GET | `/v1/workers` | Admin worker inventory |
-| GET | `/v1/audit-events` | Authorized audit query |
+| Method | Endpoint                                | Purpose                                 |
+| ------ | --------------------------------------- | --------------------------------------- |
+| POST   | `/v1/projects`                          | Create project                          |
+| GET    | `/v1/projects/{projectId}`              | Read project                            |
+| POST   | `/v1/projects/{projectId}/repositories` | Connect repository                      |
+| POST   | `/v1/repositories/{repositoryId}/index` | Request indexing                        |
+| GET    | `/v1/repositories/{repositoryId}/graph` | Retrieve architecture graph             |
+| POST   | `/v1/tasks`                             | Submit engineering task                 |
+| GET    | `/v1/tasks/{taskId}`                    | Read task state                         |
+| POST   | `/v1/tasks/{taskId}/cancel`             | Cancel task                             |
+| GET    | `/v1/tasks/{taskId}/events`             | Subscribe/read task events              |
+| GET    | `/v1/tasks/{taskId}/artifacts`          | List candidate/evidence artifacts       |
+| POST   | `/v1/tasks/{taskId}/approvals`          | Grant/reject scoped approval            |
+| POST   | `/v1/tasks/{taskId}/publish`            | Request authorized draft-PR publication |
+| GET    | `/v1/workers`                           | Admin worker inventory                  |
+| GET    | `/v1/audit-events`                      | Authorized audit query                  |
 
 Use idempotency keys for task creation and any endpoint causing external side effects.
 

@@ -1,0 +1,51 @@
+{
+  "extends": "../../tools/tsconfig/ts-library.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "exclude": [
+    "dist",
+    "node_modules",
+    "tsup.config.ts"
+  ],
+  "references": [
+    {
+      "path": "../../packages/platform/agent-planner"
+    },
+    {
+      "path": "../../packages/platform/agent-runtime"
+    },
+    {
+      "path": "../../packages/platform/contracts"
+    },
+    {
+      "path": "../../packages/platform/domain"
+    },
+    {
+      "path": "../../packages/platform/model-adapters"
+    },
+    {
+      "path": "../../packages/platform/model-router"
+    },
+    {
+      "path": "../../packages/platform/sandbox"
+    },
+    {
+      "path": "../../packages/platform/tool-registry"
+    },
+    {
+      "path": "../../packages/platform/workflow"
+    },
+    {
+      "path": "../../packages/platform/workspace-tools"
+    },
+    {
+      "path": "../control-plane"
+    },
+    {
+      "path": "../verification-service"
+    }
+  ]
+}

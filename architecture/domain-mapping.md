@@ -294,6 +294,35 @@ Framework and integration adapters (depend on `ai-toolkit`):
 
 > Tooling expansion provides CLI, codegen, and developer tools. See `architecture/FUTURE_DOMAINS.md` for details.
 
+## Platform — `packages/platform/`
+
+Platform packages for the task-centric engineering platform described in
+`architecture/PLAN/` (see ADR-010 and `architecture/REFACTORING_PLAN.md`). All
+are `private` / `stability: internal`.
+
+| Directory            | Package                                   | Purpose                                                               |
+| -------------------- | ----------------------------------------- | --------------------------------------------------------------------- |
+| `contracts`          | `@ai-toolkit/platform-contracts`          | Versioned task/agent/event/manifest contracts                         |
+| `domain`             | `@ai-toolkit/platform-domain`             | Task state machine, entities, invariants                              |
+| `repo-index`         | `@ai-toolkit/platform-repo-index`         | Commit-bound file/symbol/import/package/test indexes                  |
+| `architecture-graph` | `@ai-toolkit/platform-architecture-graph` | Graph schema, provenance edges, dependency queries                    |
+| `context-engine`     | `@ai-toolkit/platform-context-engine`     | Context pack assembly with evidence + trust classification            |
+| `model-router`       | `@ai-toolkit/platform-model-router`       | Capability/risk/privacy/cost-aware model selection                    |
+| `model-adapters`     | `@ai-toolkit/platform-model-adapters`     | Provider-neutral `ModelPort` + deterministic fake                     |
+| `tool-registry`      | `@ai-toolkit/platform-tool-registry`      | Capability registry + policy broker decision log                      |
+| `agent-runtime`      | `@ai-toolkit/platform-agent-runtime`      | Bounded agent loop with budget/deadline/abort enforcement             |
+| `agent-planner`      | `@ai-toolkit/platform-agent-planner`      | Plan DAG schema, validation, heuristic planner                        |
+| `workflow`           | `@ai-toolkit/platform-workflow`           | Workflow port + in-memory resumable engine                            |
+| `sandbox`            | `@ai-toolkit/platform-sandbox`            | Workspace port: git-worktree + container backends, candidate identity |
+| `workspace-tools`    | `@ai-toolkit/platform-workspace-tools`    | Filesystem/shell tool capabilities scoped to a workspace              |
+| `agent-evals`        | `@ai-toolkit/platform-agent-evals`        | Agent eval suite runner (pass rate, safety violations)                |
+
+Deployables live outside `packages/`: `apps/api`, `apps/cli` (`aitk`),
+`services/control-plane`, `services/repository-indexer`,
+`services/workflow-worker` (task→plan→execute→verify→repair vertical slice),
+`services/verification-service` (independent checks + signed manifest),
+`services/publisher` (manifest/signature/candidate re-validation → draft PR).
+
 ## Future Domains (All Implemented)
 
 All planned domains have been implemented. See `architecture/FUTURE_DOMAINS.md` for details.

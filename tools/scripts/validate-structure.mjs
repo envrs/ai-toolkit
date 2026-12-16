@@ -32,6 +32,7 @@ const CURRENT_DOMAINS = [
   'evals',
   'observability',
   'security',
+  'platform',
 ];
 const FUTURE_DOMAINS = [];
 const EXPECTED_DOMAINS = [...CURRENT_DOMAINS, ...FUTURE_DOMAINS];

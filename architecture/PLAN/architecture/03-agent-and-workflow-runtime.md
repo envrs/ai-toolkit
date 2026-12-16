@@ -70,16 +70,16 @@ Only independent nodes may execute in parallel. Shared-file editing should use s
 
 Initial roles:
 
-| Role | Output |
-|---|---|
-| Repository analyst | Evidence-backed repository findings |
-| Architect/planner | Design, plan DAG and acceptance criteria |
-| Implementer | Candidate patch and change summary |
-| Test engineer | Test plan, test changes and execution requests |
-| Security reviewer | Findings with severity and evidence |
-| Independent code reviewer | Review comments and disposition |
-| Documentation agent | Source-linked documentation patch |
-| Orchestrator | Scheduling decisions and task state transitions |
+| Role                      | Output                                          |
+| ------------------------- | ----------------------------------------------- |
+| Repository analyst        | Evidence-backed repository findings             |
+| Architect/planner         | Design, plan DAG and acceptance criteria        |
+| Implementer               | Candidate patch and change summary              |
+| Test engineer             | Test plan, test changes and execution requests  |
+| Security reviewer         | Findings with severity and evidence             |
+| Independent code reviewer | Review comments and disposition                 |
+| Documentation agent       | Source-linked documentation patch               |
+| Orchestrator              | Scheduling decisions and task state transitions |
 
 Use one shared runtime with role configuration. Do not create separate agent frameworks for each role.
 

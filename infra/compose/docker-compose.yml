@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aitk-postgres
+    environment:
+      POSTGRES_USER: aitk
+      POSTGRES_PASSWORD: aitk
+      POSTGRES_DB: aitk
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aitk -d aitk']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # S3-compatible object storage for immutable artifacts (snapshots, patches,
+  # evidence). Phase 3+; commented until needed.
+  # minio:
+  #   image: minio/minio:latest
+  #   command: server /data --console-address ":9001"
+  #   environment:
+  #     MINIO_ROOT_USER: aitk
+  #     MINIO_ROOT_PASSWORD: aitk-minio
+  #   ports:
+  #     - '9000:9000'
+  #     - '9001:9001'
+  #   volumes:
+  #     - minio-data:/data
+
+volumes:
+  postgres-data:
+  # minio-data:
