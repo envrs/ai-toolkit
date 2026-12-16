@@ -1,30 +1,88 @@
-export type RegistryEntry = {
-  readonly id: string;
-  readonly name: string;
-  readonly category: string;
-  readonly version: string;
-  readonly metadata: Record<string, unknown>;
+import type { Tool, ToolSet } from '@ai-toolkit/tools';
+
+/**
+ * Searchable tool catalog.
+ *
+ * Complements the execution registry (`@ai-toolkit/tools`) with discovery
+ * metadata — category, tags, and full-text search over names and descriptions
+ * — so callers can select the tools they want before handing a `ToolSet` to a
+ * model.
+ */
+
+export type ToolCatalogRegistration = {
+  readonly description?: string;
+  readonly category?: string;
+  readonly tags?: readonly string[];
 };
 
-export interface ToolDiscovery {
-  discover(): Promise<readonly RegistryEntry[]>;
-  search(query: string): Promise<readonly RegistryEntry[]>;
-  filter(category: string): Promise<readonly RegistryEntry[]>;
+export type ToolCatalogEntry = {
+  readonly name: string;
+  readonly description: string;
+  readonly category?: string;
+  readonly tags: readonly string[];
+  readonly tool: Tool;
+};
+
+export interface ToolCatalog {
+  add(name: string, tool: Tool, meta?: ToolCatalogRegistration): void;
+  remove(name: string): boolean;
+  get(name: string): Tool | undefined;
+  has(name: string): boolean;
+  list(): readonly ToolCatalogEntry[];
+  /** Case-insensitive match on name, description, category, or tags. */
+  search(query: string): readonly ToolCatalogEntry[];
+  filterCategory(category: string): readonly ToolCatalogEntry[];
+  filterTag(tag: string): readonly ToolCatalogEntry[];
+  toToolSet(): ToolSet;
 }
 
-export interface RegistryEngine {
-  registerEntry(entry: RegistryEntry): void;
-  discover(): Promise<readonly RegistryEntry[]>;
-  search(query: string): Promise<readonly RegistryEntry[]>;
-}
-
-export function createRegistryEngine(): RegistryEngine {
-  const entries: RegistryEntry[] = [];
+export function createToolCatalog(): ToolCatalog {
+  const entries = new Map<string, ToolCatalogEntry>();
 
   return {
-    registerEntry: entry => entries.push(entry),
-    discover: async () => [...entries],
-    search: async query =>
-      entries.filter(e => e.name.includes(query) || e.category.includes(query)),
+    add(name, tool, meta) {
+      entries.set(name, {
+        name,
+        description: meta?.description ?? tool.description ?? '',
+        category: meta?.category,
+        tags: meta?.tags ?? [],
+        tool,
+      });
+    },
+
+    remove: name => entries.delete(name),
+
+    get: name => entries.get(name)?.tool,
+
+    has: name => entries.has(name),
+
+    list: () => [...entries.values()],
+
+    search(query) {
+      const needle = query.trim().toLowerCase();
+      if (needle === '') return [...entries.values()];
+      return [...entries.values()].filter(entry => {
+        const haystack = [
+          entry.name,
+          entry.description,
+          entry.category ?? '',
+          ...entry.tags,
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(needle);
+      });
+    },
+
+    filterCategory: category =>
+      [...entries.values()].filter(entry => entry.category === category),
+
+    filterTag: tag =>
+      [...entries.values()].filter(entry => entry.tags.includes(tag)),
+
+    toToolSet: () =>
+      Object.fromEntries(
+        [...entries.values()].map(entry => [entry.name, entry.tool]),
+      ),
   };
 }

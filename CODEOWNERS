@@ -1,0 +1,45 @@
+# Default owners for everything in the repo
+* @khulnasoft/ai-toolkit-maintainers
+
+# Foundation (L0)
+packages/foundation/ @ai-toolkit/core @khulnasoft/ai-toolkit-core
+
+# AI core (L1)
+packages/ai/ @khulnasoft/ai-toolkit-core
+
+# Gateway (L3)
+packages/gateway/ @khulnasoft/ai-toolkit-core
+
+# Providers (L1.5)
+packages/providers/ @khulnasoft/ai-toolkit-providers
+
+# Protocol (L2)
+packages/mcp/ @ai-toolkit/mcp
+
+# Integrations (L5)
+packages/integrations/ @khulnasoft/ai-toolkit-adapters
+
+# UI / Experience (L6)
+packages/ui/ @khulnasoft/ai-react-team @khulnasoft/ai-toolkit
+
+# Tooling (L6)
+packages/tooling/ @khulnasoft/developer-tools-team
+
+# Testing infrastructure
+packages/testing/ @khulnasoft/ai-toolkit-infrastructure
+
+# Platform domains
+packages/agents/ @khulnasoft/ai-toolkit-core
+packages/tools/ @khulnasoft/ai-toolkit-core
+packages/workflow/ @khulnasoft/ai-toolkit-core
+packages/context/ @khulnasoft/ai-toolkit-core
+packages/memory/ @khulnasoft/ai-toolkit-core
+packages/retrieval/ @khulnasoft/ai-toolkit-core
+packages/evals/ @khulnasoft/ai-toolkit-core
+packages/observability/ @khulnasoft/ai-toolkit-core
+packages/sandbox/ @khulnasoft/ai-toolkit-core
+packages/security/ @khulnasoft/ai-toolkit-core
+
+# Docs
+content/ @khulnasoft/ai-toolkit-maintainers
+architecture/ @khulnasoft/ai-toolkit-core

@@ -5,36 +5,70 @@ export type Event = {
   readonly timestamp: number;
 };
 
-export type EventHandler = (event: Event) => Promise<void>;
+export type EventHandler = (event: Event) => Promise<void> | void;
 
 export interface EventBus {
   publish(event: Event): Promise<void>;
   subscribe(type: string, handler: EventHandler): void;
-  unsubscribe(type: string, handler: EventHandler): void;
+  unsubscribe(type: string, handler: EventHandler): boolean;
   listSubscriptions(type: string): readonly EventHandler[];
 }
 
 export interface EventEngine {
   publish(event: Event): Promise<void>;
   subscribe(type: string, handler: EventHandler): void;
+  unsubscribe(type: string, handler: EventHandler): boolean;
   on(eventType: string, handler: EventHandler): void;
 }
 
-export function createEventEngine(): EventEngine {
+export function createEventBus(): EventBus {
   const subscribers = new Map<string, EventHandler[]>();
 
   return {
-    publish: async event => {
-      const handlers = subscribers.get(event.type) ?? [];
-      await Promise.all(handlers.map(h => h(event)));
+    async publish(event) {
+      if (!event.type) throw new Error('Event type must be non-empty.');
+      const handlers = [
+        ...(subscribers.get(event.type) ?? []),
+        ...(subscribers.get('*') ?? []),
+      ];
+      const results = await Promise.allSettled(
+        handlers.map(handler => Promise.resolve().then(() => handler(event))),
+      );
+      const failure = results.find(
+        (result): result is PromiseRejectedResult =>
+          result.status === 'rejected',
+      );
+      if (failure) throw failure.reason;
     },
-    subscribe: (type, handler) => {
+
+    subscribe(type, handler) {
+      if (!type) throw new Error('Event type must be non-empty.');
       const handlers = subscribers.get(type) ?? [];
-      subscribers.set(type, [...handlers, handler]);
+      if (!handlers.includes(handler)) {
+        subscribers.set(type, [...handlers, handler]);
+      }
     },
-    on: (type, handler) => {
-      const handlers = subscribers.get(type) ?? [];
-      subscribers.set(type, [...handlers, handler]);
+
+    unsubscribe(type, handler) {
+      const handlers = subscribers.get(type);
+      if (!handlers) return false;
+      const next = handlers.filter(candidate => candidate !== handler);
+      if (next.length === handlers.length) return false;
+      if (next.length === 0) subscribers.delete(type);
+      else subscribers.set(type, next);
+      return true;
     },
+
+    listSubscriptions: type => [...(subscribers.get(type) ?? [])],
+  };
+}
+
+export function createEventEngine(): EventEngine {
+  const bus = createEventBus();
+  return {
+    publish: event => bus.publish(event),
+    subscribe: (type, handler) => bus.subscribe(type, handler),
+    unsubscribe: (type, handler) => bus.unsubscribe(type, handler),
+    on: (type, handler) => bus.subscribe(type, handler),
   };
 }

@@ -1,10 +1,7 @@
-import { createAgent, type Agent, type AgentConfig } from '@ai-toolkit/agents';
+import { createAgent, type AgentConfig } from '@ai-toolkit/agents';
 import { createMemoryManager, type MemoryEntry } from '@ai-toolkit/memory';
-import {
-  createToolRegistry,
-  type Tool,
-  type ToolResult,
-} from '@ai-toolkit/tools';
+import { jsonSchema, tool } from '@ai-toolkit/provider-utils';
+import { createToolRegistry } from '@ai-toolkit/tools';
 
 export type CLIOptions = {
   readonly command: string;
@@ -31,31 +28,23 @@ export function createCLIEngine(): CLIEngine {
   };
 }
 
-function echoTool(): Tool {
-  return {
-    name: 'echo',
+function createEchoTool() {
+  return tool({
     description: 'Echoes back the provided text.',
-    parameters: {
+    inputSchema: jsonSchema<{ text: string }>({
       type: 'object',
       properties: { text: { type: 'string' } },
       required: ['text'],
-    },
-    execute: async args => {
-      const text = (args as { text?: string }).text ?? '';
-      const result: ToolResult = {
-        toolName: 'echo',
-        success: true,
-        output: text,
-      };
-      return result;
-    },
-  };
+      additionalProperties: false,
+    }),
+    execute: async input => input.text,
+  });
 }
 
 function createAgentCLI(): CLI {
   const memory = createMemoryManager();
   const tools = createToolRegistry();
-  tools.registerTool(echoTool());
+  tools.register('echo', createEchoTool());
 
   const config: AgentConfig = {
     modelId: 'openai/gpt-4o',
@@ -82,16 +71,23 @@ function createAgentCLI(): CLI {
   return {
     async run(options) {
       if (options.verbose) {
-        console.log(`[cli] Registered tools: ${tools.listTools().length}`);
+        console.log(`[cli] Registered tools: ${tools.size}`);
         console.log(`[cli] Memory entries: ${memory.list().length}`);
       }
 
       if (options.command === 'echo') {
         const text = options.args.join(' ');
-        const tool = tools.getTool('echo');
-        if (tool) {
-          const result = await tool.execute({ text });
-          console.log((result as ToolResult).output);
+        const echo = tools.get('echo');
+        if (echo?.execute) {
+          const result = await echo.execute(
+            { text },
+            {
+              toolCallId: `cli-${Date.now()}`,
+              messages: [],
+              context: undefined,
+            },
+          );
+          console.log(typeof result === 'string' ? result : String(result));
           storeMemory(`echo: ${text}`, 'short-term');
         } else {
           console.log(text);

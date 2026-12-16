@@ -15,12 +15,61 @@ export interface BenchmarksEngine {
   run(benchmark: Benchmark): Promise<Record<string, number>>;
 }
 
-export function createBenchmarksEngine(): BenchmarksEngine {
+export type BenchmarksEngineOptions = {
+  readonly defaultRunner?: string;
+};
+
+export class BenchmarkError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'AI_BenchmarkError';
+  }
+}
+
+export function createBenchmarksEngine(
+  options: BenchmarksEngineOptions = {},
+): BenchmarksEngine {
   const runners = new Map<string, BenchmarkRunner>();
 
   return {
-    registerRunner: (name, runner) => runners.set(name, runner),
+    registerRunner(name, runner) {
+      if (!name)
+        throw new BenchmarkError('Benchmark runner name must be non-empty.');
+      if (runners.has(name)) {
+        throw new BenchmarkError(
+          `Benchmark runner "${name}" already registered.`,
+        );
+      }
+      runners.set(name, runner);
+    },
+
     getRunner: name => runners.get(name),
-    run: async benchmark => ({ ...benchmark.results }),
+
+    async run(benchmark) {
+      if (!benchmark.id || !benchmark.name) {
+        throw new BenchmarkError('Benchmark id and name must be non-empty.');
+      }
+      const runnerName = options.defaultRunner ?? benchmark.name;
+      const runner = runners.get(runnerName) ?? runners.get(benchmark.name);
+      if (!runner) {
+        throw new BenchmarkError(
+          `Benchmark runner "${runnerName}" is not registered.`,
+        );
+      }
+      const results = await runner.run(benchmark);
+      if (typeof results !== 'object' || results === null) {
+        throw new BenchmarkError(
+          'Benchmark runner must return a metrics object.',
+        );
+      }
+      for (const [metric, value] of Object.entries(results)) {
+        if (typeof value !== 'number' || !Number.isFinite(value)) {
+          throw new BenchmarkError(
+            `Benchmark runner returned non-numeric metric "${metric}".`,
+          );
+        }
+      }
+      return { ...results };
+    },
   };
 }
