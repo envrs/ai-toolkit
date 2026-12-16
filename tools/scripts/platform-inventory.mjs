@@ -14,7 +14,7 @@ const ROOT = path.resolve(
   '../..',
 );
 const OUT_FILE = path.join(ROOT, 'build/platform-inventory.json');
-const APPS = ['docs', 'www', 'studio'];
+const APPS = [];
 
 const sourceDefinitions = [
   {

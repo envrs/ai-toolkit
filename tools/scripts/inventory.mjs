@@ -199,11 +199,9 @@ function main() {
     regex: globToRegex(glob),
   }));
 
-  const candidateDirs = [path.join(ROOT, 'apps')]
-    .concat(walk(path.join(ROOT, 'packages')))
+  const candidateDirs = walk(path.join(ROOT, 'packages'))
     .concat(walk(path.join(ROOT, 'tools')))
-    .concat(walk(path.join(ROOT, 'examples')))
-    .concat(walk(path.join(ROOT, 'apps')));
+    .concat(walk(path.join(ROOT, 'examples')));
 
   const packages = [];
   const packageNames = new Set();

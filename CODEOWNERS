@@ -73,9 +73,6 @@ examples/03-integrations/ @khulnasoft/ai-toolkit-providers @khulnasoft/ai-toolki
 examples/04-tools/ @khulnasoft/ai-toolkit-core @khulnasoft/ai-toolkit-developers
 
 # ===== DOCUMENTATION =====
-apps/docs/ @khulnasoft/documentation-team
-apps/www/ @khulnasoft/marketing-team
-apps/ @khulnasoft/ai-toolkit-maintainers
 architecture/ @khulnasoft/ai-toolkit-maintainers
 
 # ===== CONFIGURATION & CI/CD =====

@@ -97,10 +97,9 @@ This is a **monorepo** using pnpm workspaces and Turborepo with domain-based pac
 | `packages/security/isolation`       | Resource isolation (`@ai-toolkit/security-isolation`)                                |
 | `packages/testing/test-server`      | Internal test utilities (not published)                                              |
 | `examples/`                         | Example applications in `01-foundations` … `04-tools` (indexed by `registry.json`)   |
-| `content/`                          | Documentation source files (MDX), consumed by `apps/docs`                            |
+| `content/`                          | Documentation source files (MDX)                                                     |
 | `contributing/`                     | Contributor guides and documentation                                                 |
 | `tools/`                            | Internal tooling (`scripts/`, `eslint-config`, `tsconfig`, …)                        |
-| `apps/`                             | Public-facing applications (docs, www, studio)                                       |
 
 > See `architecture/domain-mapping.md` for the complete canonical package-to-domain mapping.
 

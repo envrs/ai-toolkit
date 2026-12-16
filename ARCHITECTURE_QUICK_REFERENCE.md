@@ -37,11 +37,6 @@ A one-page cheat sheet for the AI Toolkit enterprise architecture.
   ├── 03-integrations/    Provider & observability integrations
   └── 04-tools/           Developer tools and playgrounds
 
-📖 apps/                   Public-facing applications
-  ├── docs/               Main documentation
-  ├── www/                Website
-  └── studio/             Developer studio
-
 🛠️  tools/                 Development tools & scripts
 ```
 
